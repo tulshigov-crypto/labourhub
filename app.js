@@ -2,6 +2,67 @@
 // Worker Database - Starts empty in local mock mode
 let WORKER_DB = [];
 
+// --- GLOBAL FETCH MOCK FOR PROTOTYPING ---
+const originalFetch = window.fetch;
+window.fetch = async function(...args) {
+    const url = typeof args[0] === 'string' ? args[0] : (args[0] && args[0].url ? args[0].url : '');
+    
+    // Only intercept local backend calls
+    if (url.includes('http://localhost:3000/workers')) {
+        try {
+            const res = await originalFetch(...args);
+            if(res.ok) return res;
+        } catch (e) {
+            console.warn("Mocking fetch due to backend unavailability:", url);
+        }
+        
+        // Mock Response logic based on METHOD
+        const method = (args[1] && args[1].method) ? args[1].method.toUpperCase() : 'GET';
+        
+        if (method === 'GET') {
+            const match = url.match(/\/workers\/(.+)$/);
+            if(match) {
+                const id = match[1];
+                const w = WORKER_DB.find(x => String(x.id || x._id) === String(id));
+                if(w) return new Response(JSON.stringify(w), {status: 200});
+                return new Response("Not Found", {status: 404});
+            }
+            return new Response(JSON.stringify(WORKER_DB), {status: 200});
+        }
+        
+        if (method === 'POST') {
+            const body = JSON.parse(args[1].body);
+            body.id = `mock_${Date.now()}`;
+            WORKER_DB.push(body);
+            return new Response(JSON.stringify(body), {status: 201});
+        }
+        
+        if (method === 'PUT') {
+            const body = JSON.parse(args[1].body);
+            const match = url.match(/\/workers\/(.+)$/);
+            if(match) {
+                const id = match[1];
+                const idx = WORKER_DB.findIndex(x => String(x.id || x._id) === String(id));
+                if(idx > -1) WORKER_DB[idx] = {...WORKER_DB[idx], ...body};
+                return new Response(JSON.stringify(WORKER_DB[idx] || body), {status: 200});
+            }
+        }
+        
+        if (method === 'DELETE') {
+            const match = url.match(/\/workers\/(.+)$/);
+            if(match) {
+                const id = match[1];
+                WORKER_DB = WORKER_DB.filter(x => String(x.id || x._id) !== String(id));
+                return new Response("{}", {status: 200});
+            }
+        }
+        
+        return new Response("{}", {status: 200});
+    }
+    
+    return originalFetch(...args);
+};
+
 // LocalStorage Fallback Helpers for Backend Limitations
 window.saveWorkerExtendedData = function(id, data) {
     if (!id) return;
@@ -1294,29 +1355,39 @@ async function handleRegistrationSubmit(event) {
     };
 
     try {
-        const response = await fetch("http://localhost:3000/workers", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                name: newWorker.name,
-                city: newWorker.location,
-                skill: newWorker.trade,
-                phone: newWorker.phone,
-                avatar: avatarUrl,
-                experience: newWorker.experience,
-                bio: newWorker.bio,
-                jobsDone: newWorker.jobsDone,
-                email: newWorker.email,
-                available: true
-            })
-        });
-
-        const savedWorker = await response.json();
+        let savedId = newWorker.id;
+        try {
+            const response = await fetch("http://localhost:3000/workers", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    name: newWorker.name,
+                    city: newWorker.location,
+                    skill: newWorker.trade,
+                    phone: newWorker.phone,
+                    avatar: avatarUrl,
+                    experience: newWorker.experience,
+                    bio: newWorker.bio,
+                    jobsDone: newWorker.jobsDone,
+                    email: newWorker.email,
+                    available: true
+                })
+            });
+            if (response.ok) {
+                const savedWorker = await response.json();
+                savedId = savedWorker.id || savedWorker._id || newWorker.id;
+            } else {
+                console.warn("Backend not ok, falling back to mock mode");
+                if (typeof WORKER_DB !== 'undefined') WORKER_DB.push(newWorker);
+            }
+        } catch (e) {
+            console.warn("Fetch failed, mock mode activated", e);
+            if (typeof WORKER_DB !== 'undefined') WORKER_DB.push(newWorker);
+        }
 
         // Save My Profile ID to simulate login state
-        const savedId = savedWorker.id || savedWorker._id || newWorker.id;
         localStorage.setItem("myProfileId", savedId);
 
         // Fallback: Save extended data that the backend ignores
