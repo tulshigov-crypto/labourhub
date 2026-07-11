@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>LabourHub | Every Skill Deserves an Opportunity</title>
+    <!-- Tailwind CSS with forms/container-queries plugins -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#c4c6ce",
+                        "on-tertiary-container": "#ae835a",
+                        "on-secondary-fixed": "#311300",
+                        "secondary-fixed": "#ffdcc7",
+                        "on-secondary-container": "#5e2b00",
+                        "tertiary-fixed": "#ffdcbe",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#ff8000",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#381d00",
+                        "surface-container-high": "#f0e6e6",
+                        "on-tertiary-fixed-variant": "#613f1c",
+                        "surface-container-highest": "#eae0e0",
+                        "surface-bright": "#fff8f7",
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#43474d",
+                        "on-primary-fixed": "#001c37",
+                        "surface-tint": "#49607e",
+                        "primary-container": "#0a2540",
+                        "background": "#fff8f7",
+                        "tertiary-fixed-dim": "#eebd90",
+                        "surface-variant": "#eae0e0",
+                        "surface-dim": "#e1d8d8",
+                        "on-background": "#1f1b1b",
+                        "primary-fixed": "#d2e4ff",
+                        "on-tertiary-fixed": "#2d1600",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#f8eeee",
+                        "primary-fixed-dim": "#b0c8eb",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#314865",
+                        "surface-container": "#f5ecec",
+                        "secondary": "#964900",
+                        "on-secondary-fixed-variant": "#723600",
+                        "inverse-primary": "#b0c8eb",
+                        "primary": "#000f22",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#fbf1f1",
+                        "surface": "#fff8f7",
+                        "on-primary-container": "#768dad",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#ffb787",
+                        "tertiary": "#1a0b00",
+                        "inverse-surface": "#342f30",
+                        "on-surface": "#1f1b1b",
+                        "outline": "#74777e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "32px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "container-max": "1280px",
+                        "stack-sm": "8px",
+                        "margin-desktop": "40px",
+                        "stack-md": "16px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+  <script type="module" crossorigin src="./assets/index-BgJ0Ibdj.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BJdtn_wF.css">
+</head>
+<body class="bg-background font-body-md text-on-background antialiased flex flex-col min-h-screen">
+
+    <!-- Active view viewport -->
+    <div id="view-viewport" class="flex-grow flex flex-col"></div>
+
+    <!-- VIEW TEMPLATE: HOME -->
+    <template id="template-home">
+        <!-- TopNavBar -->
+        <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-outline-variant/30 shadow-sm h-20 flex items-center">
+            <div class="flex justify-between items-center w-full px-gutter max-w-container-max mx-auto h-full">
+                <div class="flex items-center gap-4 cursor-pointer" onclick="navigateTo('home')">
+                    <!-- Premium Inline SVG Logo -->
+                    <svg class="h-10 w-auto" viewBox="0 0 180 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="2" y="2" width="36" height="36" rx="8" fill="#0A2540"/>
+                        <circle cx="16" cy="20" r="6" stroke="#ffffff" stroke-width="2.5" fill="none"/>
+                        <circle cx="24" cy="20" r="6" stroke="#FF8000" stroke-width="2.5" fill="none"/>
+                        <text x="48" y="27" font-family="'Plus Jakarta Sans', sans-serif" font-size="20" font-weight="800" fill="#000f22" letter-spacing="-0.03em">Labour<tspan fill="#FF8000">Hub</tspan></text>
+                    </svg>
+                </div>
+                <div class="flex items-center gap-stack-md">
+                    <div class="flex items-center gap-4 border-l border-outline-variant/30 pl-stack-md">
+                        <button class="p-2 rounded-full hover:bg-surface-container-low transition-colors duration-200">
+                            <span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+                        </button>
+                        <div class="flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity" onclick="navigateTo('login')">
+                            <span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+                            <span class="hidden md:block font-label-md text-on-surface-variant">Sign In</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero-gradient min-h-[600px] flex items-center justify-center text-center relative overflow-hidden px-gutter">
+            <!-- Background Image Container -->
+            <div class="absolute inset-0 z-0 overflow-hidden">
+                <img src="./assets/driver_hero.png" alt="Local Driver Hero Background" class="w-full h-full object-cover opacity-80 pointer-events-none">
+                <div class="absolute inset-0 bg-black/40"></div>
+            </div>
+            <div class="relative z-10 max-w-4xl mx-auto space-y-stack-lg">
+                <h1 class="font-display-lg text-display-lg text-white leading-tight drop-shadow-lg text-shadow-glow">
+                    Every Skill Deserves <br>
+                    <span class="text-secondary-container bg-clip-text text-transparent bg-gradient-to-r from-[#FFB787] to-[#FF8000]">an Opportunity</span>
+                </h1>
+                <p class="font-body-lg text-body-lg text-white/90 max-w-2xl mx-auto leading-relaxed">
+                    LabourHub connects hardworking people with real opportunities in a simple and modern way. Discover verified professionals for your next project.
+                </p>
+                <!-- Search bar removed to keep hero section clean as per prototype design -->
+            </div>
+        </section>
+
+        <!-- Browse by Industry -->
+        <section class="py-20 px-gutter max-w-container-max mx-auto">
+            <div class="flex justify-between items-end mb-stack-lg">
+                <div>
+                    <h2 class="font-headline-lg text-headline-lg text-primary">Browse by Industry</h2>
+                    <p class="font-body-md text-on-surface-variant mt-2">Specialized labor for every requirement.</p>
+                </div>
+                <a class="text-secondary font-label-md hover:underline flex items-center gap-1 cursor-pointer" onclick="navigateTo('marketplace')">
+                    View all categories <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-stack-md">
+                <!-- Construction -->
+                <div class="glass-card p-stack-lg rounded-xl flex flex-col items-center text-center cursor-pointer" onclick="navigateTo('marketplace', {trade: 'construction'})">
+                    <div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mb-4">
+                        <span class="material-symbols-outlined text-3xl">construction</span>
+                    </div>
+                    <h3 class="font-headline-md text-headline-md text-primary mb-1">Construction</h3>
+                    <p class="font-label-sm text-on-surface-variant">1.2k+ Workers</p>
+                </div>
+                <!-- Transport -->
+                <div class="glass-card p-stack-lg rounded-xl flex flex-col items-center text-center cursor-pointer" onclick="navigateTo('marketplace', {trade: 'driver'})">
+                    <div class="w-14 h-14 bg-orange-50 text-orange-600 rounded-full flex items-center justify-center mb-4">
+                        <span class="material-symbols-outlined text-3xl">local_shipping</span>
+                    </div>
+                    <h3 class="font-headline-md text-headline-md text-primary mb-1">Transport</h3>
+                    <p class="font-label-sm text-on-surface-variant">850 Workers</p>
+                </div>
+                <!-- Maintenance -->
+                <div class="glass-card p-stack-lg rounded-xl flex flex-col items-center text-center cursor-pointer" onclick="navigateTo('marketplace', {trade: 'electrician'})">
+                    <div class="w-14 h-14 bg-green-50 text-green-600 rounded-full flex items-center justify-center mb-4">
+                        <span class="material-symbols-outlined text-3xl">engineering</span>
+                    </div>
+                    <h3 class="font-headline-md text-headline-md text-primary mb-1">Maintenance</h3>
+                    <p class="font-label-sm text-on-surface-variant">600 Workers</p>
+                </div>
+                <!-- Helper Services -->
+                <div class="glass-card p-stack-lg rounded-xl flex flex-col items-center text-center cursor-pointer" onclick="navigateTo('marketplace', {trade: 'helper'})">
+                    <div class="w-14 h-14 bg-purple-50 text-purple-600 rounded-full flex items-center justify-center mb-4">
+                        <span class="material-symbols-outlined text-3xl">support_agent</span>
+                    </div>
+                    <h3 class="font-headline-md text-headline-md text-primary mb-1">Helper Services</h3>
+                    <p class="font-label-sm text-on-surface-variant">2k+ Workers</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Workers Section -->
+        <section class="py-20 bg-surface-container-low">
+            <div class="px-gutter max-w-container-max mx-auto">
+                <div class="mb-stack-lg text-center md:text-left">
+                    <h2 class="font-headline-lg text-headline-lg text-primary">Live Workers</h2>
+                    <p class="font-body-md text-on-surface-variant">Skilled professionals available right now to help you scale.</p>
+                </div>
+                <div id="home-live-workers" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+                    <!-- Loaded dynamically from worker database in app.js to support navigation linking -->
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-20 px-gutter max-w-container-max mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-stack-lg">
+                <!-- Hire Workers -->
+                <div class="relative overflow-hidden bg-[#ebeef0] rounded-3xl p-stack-lg flex flex-col justify-between group h-80">
+                    <div class="relative z-10">
+                        <h2 class="font-headline-lg text-headline-lg text-primary mb-4">Hire Workers</h2>
+                        <p class="font-body-lg text-on-surface-variant mb-8 max-w-xs">Access our pool of 50,000+ verified professionals ready for your next project.</p>
+                        <button onclick="navigateTo('marketplace')" class="px-8 py-3 bg-primary text-on-primary rounded-lg font-label-md transition-all hover:bg-primary-container active:scale-[0.98]">
+                            Find Talent
+                        </button>
+                    </div>
+                    <!-- Abstract Badge Graphic -->
+                    <div class="absolute -right-8 -bottom-8 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <span class="material-symbols-outlined text-[200px]" style="font-variation-settings: 'FILL' 1;">badge</span>
+                    </div>
+                </div>
+                <!-- Register as Worker -->
+                <div class="relative overflow-hidden bg-[#0a5c2f] rounded-3xl p-stack-lg flex flex-col justify-between group h-80">
+                    <div class="relative z-10">
+                        <h2 class="font-headline-lg text-headline-lg text-white mb-4">Register as Worker</h2>
+                        <p class="font-body-lg text-white/80 mb-8 max-w-xs">Join Nigeria's leading marketplace for skilled labor and find high-paying jobs.</p>
+                        <button onclick="navigateTo('register')" class="px-8 py-3 bg-white text-[#0a5c2f] rounded-lg font-label-md transition-all hover:bg-white/90 active:scale-[0.98]">
+                            Start Working
+                        </button>
+                    </div>
+                    <!-- Abstract Work Graphic -->
+                    <div class="absolute -right-8 -bottom-8 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <span class="material-symbols-outlined text-[200px] text-white" style="font-variation-settings: 'FILL' 1;">work</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-white dark:bg-primary py-stack-lg mt-stack-lg border-t border-outline-variant/20 shadow-inner">
+            <div class="flex flex-col md:flex-row justify-between items-center w-full px-gutter max-w-container-max mx-auto gap-stack-md">
+                <div class="flex flex-col items-center md:items-start gap-2">
+                    <div class="cursor-pointer mb-2" onclick="navigateTo('home')">
+                        <svg class="h-8 w-auto" viewBox="0 0 180 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="2" y="2" width="36" height="36" rx="8" fill="#0A2540"/>
+                            <circle cx="16" cy="20" r="6" stroke="#ffffff" stroke-width="2.5" fill="none"/>
+                            <circle cx="24" cy="20" r="6" stroke="#FF8000" stroke-width="2.5" fill="none"/>
+                            <text x="48" y="27" font-family="'Plus Jakarta Sans', sans-serif" font-size="20" font-weight="800" fill="#000f22" letter-spacing="-0.03em">Labour<tspan fill="#FF8000">Hub</tspan></text>
+                        </svg>
+                    </div>
+                    <p class="font-body-md text-body-md text-on-surface-variant dark:text-white/60">2026 devloped by Ankit</p>
+                </div>
+                <!-- Complete Social Links -->
+                <div class="flex gap-4 my-2 md:my-0">
+                    <a class="text-on-surface-variant hover:text-secondary dark:text-white/60 dark:hover:text-[#FF8000] transition-colors" href="https://wa.me/919876543210" target="_blank" aria-label="WhatsApp">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.246 2.248 3.484 5.232 3.484 8.412-.003 6.557-5.338 11.892-11.893 11.892-1.997-.001-3.951-.5-5.688-1.448l-6.309 1.656zm6.224-3.82c1.516.903 3.183 1.377 4.881 1.378 5.227 0 9.482-4.255 9.485-9.483.002-2.533-.985-4.914-2.779-6.708s-4.173-2.783-6.705-2.783c-5.228 0-9.485 4.254-9.487 9.482-.001 1.768.487 3.49 1.412 4.991l-.962 3.513 3.606-.946zm10.754-7.145c-.273-.137-1.613-.797-1.863-.888-.25-.09-.432-.137-.613.137-.182.273-.705.888-.864 1.07-.159.182-.318.205-.591.068-.273-.137-1.15-.423-2.19-1.352-.809-.722-1.354-1.615-1.513-1.888-.159-.273-.017-.42.12-.556.123-.122.273-.318.409-.477.137-.159.182-.273.273-.455.091-.182.046-.341-.023-.477-.068-.137-.613-1.477-.841-2.023-.222-.534-.447-.461-.613-.469l-.523-.008c-.182 0-.477.068-.727.341s-.954.932-.954 2.273c0 1.341.977 2.636 1.114 2.818.137.182 1.922 2.934 4.656 4.114.65.281 1.157.448 1.554.574.654.207 1.25.178 1.72.108.524-.078 1.613-.659 1.841-1.295.227-.636.227-1.182.159-1.295-.068-.113-.25-.182-.523-.318z"/></svg>
+                    </a>
+                    <a class="text-on-surface-variant hover:text-secondary dark:text-white/60 dark:hover:text-[#FF8000] transition-colors" href="https://facebook.com/labourhub" target="_blank" aria-label="Facebook">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"></path></svg>
+                    </a>
+                    <a class="text-on-surface-variant hover:text-secondary dark:text-white/60 dark:hover:text-[#FF8000] transition-colors" href="https://x.com/labourhub" target="_blank" aria-label="Twitter/X">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+                    </a>
+                    <a class="text-on-surface-variant hover:text-secondary dark:text-white/60 dark:hover:text-[#FF8000] transition-colors" href="https://youtube.com/labourhub" target="_blank" aria-label="YouTube">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>
+                    </a>
+                </div>
+                <div class="flex gap-stack-md">
+                    <a class="font-label-sm text-label-sm text-on-surface-variant dark:text-white/60 hover:text-secondary dark:hover:text-secondary-fixed transition-colors" href="#">Support</a>
+                    <a class="font-label-sm text-label-sm text-on-surface-variant dark:text-white/60 hover:text-secondary dark:hover:text-secondary-fixed transition-colors" href="#">Language</a>
+                    <a class="font-label-sm text-label-sm text-on-surface-variant dark:text-white/60 hover:text-secondary dark:hover:text-secondary-fixed transition-colors" href="#">Terms</a>
+                    <a class="font-label-sm text-label-sm text-on-surface-variant dark:text-white/60 hover:text-secondary dark:hover:text-secondary-fixed transition-colors" href="#">Privacy</a>
+                </div>
+            </div>
+        </footer>
+    </template>
+
+    <!-- VIEW TEMPLATE: MARKETPLACE -->
+    <template id="template-marketplace">
+        <!-- TopAppBar -->
+        <header class="fixed top-0 left-0 w-full h-16 z-50 bg-white border-b border-outline-variant/30 shadow-sm flex items-center justify-between px-margin-mobile md:px-margin-desktop">
+            <div class="flex items-center gap-6">
+                <a class="flex items-center gap-2 cursor-pointer" onclick="navigateTo('home')">
+                    <!-- Premium Inline SVG Logo -->
+                    <svg class="h-10 w-auto" viewBox="0 0 180 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="2" y="2" width="36" height="36" rx="8" fill="#0A2540"/>
+                        <circle cx="16" cy="20" r="6" stroke="#ffffff" stroke-width="2.5" fill="none"/>
+                        <circle cx="24" cy="20" r="6" stroke="#FF8000" stroke-width="2.5" fill="none"/>
+                        <text x="48" y="27" font-family="'Plus Jakarta Sans', sans-serif" font-size="20" font-weight="800" fill="#000f22" letter-spacing="-0.03em">Labour<tspan fill="#FF8000">Hub</tspan></text>
+                    </svg>
+                </a>
+                <!-- Search Bar on Left -->
+                <div class="hidden md:flex items-center bg-surface-container-low border border-outline-variant/50 rounded-lg px-4 py-2 w-96 gap-3 focus-within:border-secondary transition-colors duration-200">
+                    <span class="material-symbols-outlined text-outline">search</span>
+                    <input id="marketplace-search-bar" class="bg-transparent border-none focus:ring-0 text-body-md w-full p-0 outline-none" placeholder="Search skilled labor..." type="text"/>
+                </div>
+            </div>
+            <nav class="flex items-center gap-6">
+                <div class="hidden lg:flex items-center gap-4">
+                    <button class="flex items-center gap-2 text-on-surface-variant font-label-md hover:text-primary transition-colors">
+                        <span class="material-symbols-outlined" data-icon="language">language</span>
+                        <span>EN</span>
+                    </button>
+                    <button class="flex items-center gap-2 text-on-surface-variant font-label-md hover:text-primary transition-colors">
+                        <span class="material-symbols-outlined" data-icon="payments">payments</span>
+                        <span>INR (₹)</span>
+                    </button>
+                </div>
+                <div class="h-8 w-px bg-outline-variant hidden lg:block mx-2"></div>
+                <button onclick="navigateTo('account-selection')" class="flex items-center gap-2 active:scale-95 transition-transform duration-200">
+                    <span class="material-symbols-outlined text-primary text-3xl" data-icon="account_circle" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+                    <span class="hidden md:block font-label-md text-primary font-semibold">Marcus Chen</span>
+                </button>
+            </nav>
+        </header>
+
+        <div class="flex pt-16 min-h-screen">
+            <!-- SideNavBar -->
+            <aside class="hidden lg:flex flex-col fixed left-0 top-0 h-full z-40 bg-surface-container-low border-r border-outline-variant/50 w-64 pt-20">
+                <div class="p-6 flex flex-col justify-between h-full">
+                    <div>
+                        <h2 class="font-headline-md text-headline-md text-primary font-bold mb-1">Filters</h2>
+                        <p class="font-label-md text-on-surface-variant opacity-70 mb-8">Refine your search</p>
+                        
+                        <div class="space-y-4">
+                            <a class="flex items-center gap-3 bg-secondary-container text-on-secondary rounded-lg p-3 hover:opacity-90 cursor-pointer transition-all duration-200" onclick="navigateTo('home')">
+                                <span class="material-symbols-outlined">home</span>
+                                <span class="font-label-md">Home Page</span>
+                            </a>
+                            <div class="space-y-2">
+                                <label class="font-label-md text-primary uppercase tracking-wider block opacity-80">Skill Category</label>
+                                <select id="marketplace-category-select" class="w-full h-10 bg-white border border-outline-variant rounded-lg px-2 focus:ring-1 focus:ring-secondary-container focus:border-secondary-container outline-none font-body-md text-sm">
+                                    <option value="all">All Industries</option>
+                                    <option value="construction">Construction</option>
+                                    <option value="driver">Transport / Logistics</option>
+                                    <option value="electrician">Electrician / Maintenance</option>
+                                    <option value="carpenter">Carpenter</option>
+                                    <option value="helper">Helper Services</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mt-8">
+                            <h3 class="font-label-md text-primary uppercase tracking-wider mb-4 opacity-80">Daily Budget (₹)</h3>
+                            <div class="space-y-6 px-2">
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <span class="font-label-sm text-on-surface-variant">Min: ₹200</span>
+                                        <span class="font-label-sm text-on-surface-variant">Max: ₹2000</span>
+                                    </div>
+                                    <input id="marketplace-budget-range" class="w-full h-2 bg-outline-variant rounded-lg appearance-none cursor-pointer custom-range" max="2000" min="200" type="range" value="2000"/>
+                                </div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div class="bg-white p-3 rounded-lg border border-outline-variant">
+                                        <span class="block text-[10px] text-outline uppercase font-bold">Min Range</span>
+                                        <span class="text-on-surface font-label-md">₹200</span>
+                                    </div>
+                                    <div class="bg-white p-3 rounded-lg border border-outline-variant">
+                                        <span class="block text-[10px] text-outline uppercase font-bold">Max Range</span>
+                                        <span id="range-max-display" class="text-on-surface font-label-md">₹2000</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-20">
+                        <button onclick="applyFilters()" class="w-full bg-[#FF8000] text-white py-3.5 rounded-xl font-headline-md hover:brightness-105 active:scale-[0.98] transition-all shadow-md">
+                            Apply Filters
+                        </button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="flex-1 lg:ml-64 px-4 md:px-margin-desktop pb-20">
+                <div class="max-w-container-max mx-auto py-8">
+                    <!-- Mobile Filter Panel (Visible only on mobile/tablet) -->
+                    <div class="lg:hidden bg-white p-4 rounded-xl shadow-soft border border-outline-variant/30 mb-6 space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="font-headline-md text-primary font-bold">Filters & Categories</span>
+                            <button onclick="toggleMobileFilters()" class="text-secondary font-label-md flex items-center gap-1">
+                                <span class="material-symbols-outlined">tune</span>
+                            </button>
+                        </div>
+                        <div id="mobile-filter-content" class="hidden space-y-4 pt-2 border-t border-outline-variant/20">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="space-y-1">
+                                    <label class="text-xs font-bold text-outline uppercase">Trade Selector</label>
+                                    <select id="mobile-category-select" class="w-full h-10 bg-white border border-outline-variant rounded-lg px-2">
+                                        <option value="all">All Industries</option>
+                                        <option value="construction">Construction</option>
+                                        <option value="driver">Transport / Logistics</option>
+                                        <option value="electrician">Electrician / Maintenance</option>
+                                        <option value="carpenter">Carpenter</option>
+                                        <option value="helper">Helper Services</option>
+                                    </select>
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="text-xs font-bold text-outline uppercase">Search Keyword</label>
+                                    <input id="mobile-search-bar" type="text" placeholder="Keywords..." class="w-full h-10 bg-white border border-outline-variant rounded-lg px-3">
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex justify-between text-xs">
+                                    <span class="text-outline">Budget: ₹200</span>
+                                    <span id="mobile-range-max-display" class="font-bold text-primary">Max: ₹2000</span>
+                                </div>
+                                <input id="mobile-budget-range" type="range" min="200" max="2000" value="2000" class="w-full h-2 bg-outline-variant rounded-lg appearance-none cursor-pointer custom-range">
+                            </div>
+                            <button onclick="applyFilters(true)" class="w-full bg-[#FF8000] text-white py-3 rounded-lg font-label-md active:scale-95 transition-transform">Apply</button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                        <div>
+                            <h1 class="font-headline-lg text-headline-lg text-primary mb-2">Available Workers</h1>
+                            <p id="marketplace-results-count" class="font-body-md text-on-surface-variant">Showing 1,248 verified professionals near you</p>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="font-label-md text-on-surface-variant">Sort by:</span>
+                            <div class="relative group">
+                                <select id="marketplace-sort-select" onchange="sortWorkers()" class="bg-surface-container-high px-4 py-2 rounded-lg font-label-md text-primary border border-outline-variant focus:ring-0 focus:border-secondary outline-none cursor-pointer">
+                                    <option value="rating">Top Rated</option>
+                                    <option value="experience">Most Experienced</option>
+                                    <option value="budget-asc">Rate: Low to High</option>
+                                    <option value="budget-desc">Rate: High to Low</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bento Grid -->
+                    <div id="marketplace-workers-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+                        <!-- Loaded dynamically in app.js -->
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="flex justify-center mt-12 gap-2">
+                        <button class="w-10 h-10 rounded-lg border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors">
+                            <span class="material-symbols-outlined">chevron_left</span>
+                        </button>
+                        <button class="w-10 h-10 rounded-lg bg-primary text-white font-label-md">1</button>
+                        <button class="w-10 h-10 rounded-lg border border-outline-variant font-label-md hover:bg-surface-container transition-colors">2</button>
+                        <button class="w-10 h-10 rounded-lg border border-outline-variant font-label-md hover:bg-surface-container transition-colors">3</button>
+                        <span class="px-2 self-end">...</span>
+                        <button class="w-10 h-10 rounded-lg border border-outline-variant font-label-md hover:bg-surface-container transition-colors">12</button>
+                        <button class="w-10 h-10 rounded-lg border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors">
+                            <span class="material-symbols-outlined">chevron_right</span>
+                        </button>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <footer class="w-full bg-primary text-on-primary flex flex-col md:flex-row justify-between items-center px-margin-desktop py-stack-lg gap-gutter">
+            <div class="flex flex-col gap-2">
+                <span class="font-headline-md text-headline-md text-white font-bold cursor-pointer" onclick="navigateTo('home')">LabourHub</span>
+                <p class="font-label-sm opacity-80">© 2024 LabourHub. All rights reserved.</p>
+            </div>
+            <div class="flex gap-8">
+                <a class="font-label-sm opacity-80 hover:opacity-100 hover:underline transition-opacity cursor-pointer" href="#">Privacy</a>
+                <a class="font-label-sm opacity-80 hover:opacity-100 hover:underline transition-opacity cursor-pointer" href="#">Terms</a>
+                <a class="font-label-sm opacity-80 hover:opacity-100 hover:underline transition-opacity cursor-pointer" href="#">Help</a>
+            </div>
+            <div class="flex gap-4">
+                <!-- Complete Social Links -->
+                <a class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-[#FF8000] hover:border-[#FF8000] transition-colors text-white" href="https://wa.me/919876543210" target="_blank" aria-label="WhatsApp">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.246 2.248 3.484 5.232 3.484 8.412-.003 6.557-5.338 11.892-11.893 11.892-1.997-.001-3.951-.5-5.688-1.448l-6.309 1.656zm6.224-3.82c1.516.903 3.183 1.377 4.881 1.378 5.227 0 9.482-4.255 9.485-9.483.002-2.533-.985-4.914-2.779-6.708s-4.173-2.783-6.705-2.783c-5.228 0-9.485 4.254-9.487 9.482-.001 1.768.487 3.49 1.412 4.991l-.962 3.513 3.606-.946zm10.754-7.145c-.273-.137-1.613-.797-1.863-.888-.25-.09-.432-.137-.613.137-.182.273-.705.888-.864 1.07-.159.182-.318.205-.591.068-.273-.137-1.15-.423-2.19-1.352-.809-.722-1.354-1.615-1.513-1.888-.159-.273-.017-.42.12-.556.123-.122.273-.318.409-.477.137-.159.182-.273.273-.455.091-.182.046-.341-.023-.477-.068-.137-.613-1.477-.841-2.023-.222-.534-.447-.461-.613-.469l-.523-.008c-.182 0-.477.068-.727.341s-.954.932-.954 2.273c0 1.341.977 2.636 1.114 2.818.137.182 1.922 2.934 4.656 4.114.65.281 1.157.448 1.554.574.654.207 1.25.178 1.72.108.524-.078 1.613-.659 1.841-1.295.227-.636.227-1.182.159-1.295-.068-.113-.25-.182-.523-.318z"/></svg>
+                </a>
+                <a class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 transition-colors" href="https://facebook.com/labourhub" target="_blank" aria-label="Facebook">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"></path></svg>
+                </a>
+                <a class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 transition-colors" href="https://x.com/labourhub" target="_blank" aria-label="Twitter/X">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+                </a>
+                <a class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 transition-colors" href="https://youtube.com/labourhub" target="_blank" aria-label="YouTube">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>
+                </a>
+            </div>
+        </footer>
+    </template>
+
+    <!-- VIEW TEMPLATE: WORKER PROFILE -->
+    <template id="template-profile">
+        <!-- TopAppBar -->
+        <header class="fixed top-0 w-full z-50 bg-background flex justify-between items-center px-margin-mobile h-16 shadow-sm">
+            <div class="flex items-center gap-4">
+                <button onclick="window.history.back();" class="active:scale-95 transition-transform text-primary hover:opacity-80">
+                    <span class="material-symbols-outlined">arrow_back</span>
+                </button>
+                <div class="cursor-pointer" onclick="navigateTo('home')">
+                    <!-- Premium Inline SVG Logo -->
+                    <svg class="h-8 w-auto" viewBox="0 0 180 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="2" y="2" width="36" height="36" rx="8" fill="#0A2540"/>
+                        <circle cx="16" cy="20" r="6" stroke="#ffffff" stroke-width="2.5" fill="none"/>
+                        <circle cx="24" cy="20" r="6" stroke="#FF8000" stroke-width="2.5" fill="none"/>
+                        <text x="48" y="27" font-family="'Plus Jakarta Sans', sans-serif" font-size="20" font-weight="800" fill="#000f22" letter-spacing="-0.03em">Labour<tspan fill="#FF8000">Hub</tspan></text>
+                    </svg>
+                </div>
+            </div>
+            <div class="flex items-center">
+                <button class="active:scale-95 transition-transform text-primary">
+                    <span class="material-symbols-outlined">help_outline</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="pt-24 px-margin-mobile max-w-container-max mx-auto pb-32">
+            <!-- Profile Header -->
+            <section class="flex flex-col items-center mb-stack-lg">
+                <div class="relative">
+                    <div class="w-32 h-32 md:w-48 md:h-48 rounded-full border-4 border-white shadow-soft overflow-hidden bg-white flex items-center justify-center">
+                        <img id="profile-avatar" alt="Worker Avatar" class="w-full h-full object-cover" src="">
+                    </div>
+                    <div class="absolute bottom-2 right-2 w-6 h-6 bg-green-500 border-4 border-white rounded-full"></div>
+                </div>
+                <div class="mt-stack-md text-center">
+                    <h1 id="profile-name" class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary">Samuel Oko</h1>
+                    <div class="flex items-center justify-center gap-1 mt-1 text-secondary font-label-md text-label-md">
+                        <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+                        <span>Verified Professional</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bento Grid Details -->
+            <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+                <!-- Details Column -->
+                <div class="md:col-span-2 space-y-gutter">
+                    <div class="bg-white rounded-xl p-gutter shadow-soft border border-surface-variant/20">
+                        <h2 class="font-headline-md text-headline-md text-primary mb-stack-lg">Details</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-stack-lg">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary-container">
+                                    <span class="material-symbols-outlined">engineering</span>
+                                </div>
+                                <div>
+                                    <p class="font-label-md text-label-md text-on-surface-variant">Skill/Work Type</p>
+                                    <p id="profile-skill" class="font-body-md text-body-md text-primary font-semibold">Professional Electrician</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary-container">
+                                    <span class="material-symbols-outlined">history_edu</span>
+                                </div>
+                                <div>
+                                    <p class="font-label-md text-label-md text-on-surface-variant">Experience</p>
+                                    <p id="profile-experience" class="font-body-md text-body-md text-primary font-semibold">8+ Years</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary-container">
+                                    <span class="material-symbols-outlined">location_on</span>
+                                </div>
+                                <div>
+                                    <p class="font-label-md text-label-md text-on-surface-variant">Address</p>
+                                    <p id="profile-location" class="font-body-md text-body-md text-primary font-semibold">Enugu, Nigeria</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary-container">
+                                    <span class="material-symbols-outlined">schedule</span>
+                                </div>
+                                <div>
+                                    <p class="font-label-md text-label-md text-on-surface-variant">Last Online Seen</p>
+                                    <p class="font-body-md text-body-md text-primary font-semibold">Active 5 minutes ago</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Bio / About Section -->
+                    <div class="bg-white rounded-xl p-gutter shadow-soft border border-surface-variant/20">
+                        <h2 class="font-headline-md text-headline-md text-primary mb-stack-md">About</h2>
+                        <p id="profile-bio" class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                            Dedicated and highly skilled specialist.
+                        </p>
+                    </div>
+                </div>
+                <!-- Stats & Contact Card -->
+                <div class="space-y-gutter">
+                    <div class="bg-primary-container text-on-primary rounded-xl p-gutter shadow-lg">
+                        <h3 class="font-label-md text-label-md text-[#d2e4ff] uppercase tracking-wider mb-stack-md">Contact Information</h3>
+                        <div class="flex items-center gap-3 py-stack-md border-b border-white/10">
+                            <span class="material-symbols-outlined text-[#d2e4ff]">call</span>
+                            <span id="profile-phone" class="font-body-md text-body-md">+234 812 345 6789</span>
+                        </div>
+                        <div class="flex items-center gap-3 py-stack-md">
+                            <span class="material-symbols-outlined text-[#d2e4ff]">mail</span>
+                            <span id="profile-email" class="font-body-md text-body-md">s.oko@labourhub.com</span>
+                        </div>
+                        <div class="mt-stack-lg grid grid-cols-2 gap-stack-sm">
+                            <div class="bg-white/5 rounded-lg p-3 text-center">
+                                <p id="profile-rating" class="text-display-sm font-bold text-white">4.9</p>
+                                <p class="text-label-sm text-[#d2e4ff]">Rating</p>
+                            </div>
+                            <div class="bg-white/5 rounded-lg p-3 text-center">
+                                <p id="profile-jobs" class="text-display-sm font-bold text-white">124</p>
+                                <p class="text-label-sm text-[#d2e4ff]">Jobs Done</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-surface-container-low rounded-xl p-gutter border border-surface-variant/50">
+                        <p class="font-label-md text-label-md text-primary mb-stack-sm font-bold">Service Area Map</p>
+                        <div class="w-full h-40 rounded-lg overflow-hidden grayscale border border-outline-variant/30">
+                            <img class="w-full h-full object-cover" alt="Service map locator" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7c4_X4JdQtbMkj35fWap3dtGGvL_oGrnhjJShp2P2CvyaN7Hnhf4sCO6dQT-i7gV2J9dx5tx5SOG9t3zBcMWO1__ZXWTBVnSSN85cS0VJiOIfvVx4dAea3AuoDZEe-v0ox71YpQF79iiQJ1pZhVaMvm3_D5ihBs1Rfg81Iy5qntaZqpDaOAVlPHrzTZobhA5WE-8RGfBInyQ32ZNi6XxxzI1IJ5DJy-Ps_FttuU6e6078Nqgc_7avvkQiTXNGdnbrwJjtx6200Dk">
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Action Bar (WhatsApp Focus) -->
+        <div class="fixed bottom-0 left-0 w-full z-50 bg-white/95 backdrop-blur-md px-margin-mobile py-stack-md border-t border-surface-variant shadow-lg">
+            <div class="max-w-container-max mx-auto flex items-center justify-between gap-gutter">
+                <button onclick="toggleSaveWorker()" class="flex flex-col items-center justify-center text-on-surface-variant active:scale-95 transition-transform px-3">
+                    <span id="save-icon" class="material-symbols-outlined text-outline">favorite</span>
+                    <span id="save-text" class="font-label-sm text-label-sm">Save</span>
+                </button>
+                <a id="profile-whatsapp-btn" class="flex-1 bg-[#25D366] hover:bg-[#20bd5a] text-white flex items-center justify-center gap-3 py-4 rounded-xl font-bold shadow-lg active:scale-[0.98] transition-all" href="#">
+                    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                        <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.246 2.248 3.484 5.232 3.484 8.412-.003 6.557-5.338 11.892-11.893 11.892-1.997-.001-3.951-.5-5.688-1.448l-6.309 1.656zm6.224-3.82c1.516.903 3.183 1.377 4.881 1.378 5.227 0 9.482-4.255 9.485-9.483.002-2.533-.985-4.914-2.779-6.708s-4.173-2.783-6.705-2.783c-5.228 0-9.485 4.254-9.487 9.482-.001 1.768.487 3.49 1.412 4.991l-.962 3.513 3.606-.946zm10.754-7.145c-.273-.137-1.613-.797-1.863-.888-.25-.09-.432-.137-.613.137-.182.273-.705.888-.864 1.07-.159.182-.318.205-.591.068-.273-.137-1.15-.423-2.19-1.352-.809-.722-1.354-1.615-1.513-1.888-.159-.273-.017-.42.12-.556.123-.122.273-.318.409-.477.137-.159.182-.273.273-.455.091-.182.046-.341-.023-.477-.068-.137-.613-1.477-.841-2.023-.222-.534-.447-.461-.613-.469l-.523-.008c-.182 0-.477.068-.727.341s-.954.932-.954 2.273c0 1.341.977 2.636 1.114 2.818.137.182 1.922 2.934 4.656 4.114.65.281 1.157.448 1.554.574.654.207 1.25.178 1.72.108.524-.078 1.613-.659 1.841-1.295.227-.636.227-1.182.159-1.295-.068-.113-.25-.182-.523-.318z"></path>
+                    </svg>
+                    <span id="whatsapp-btn-text">Message Worker</span>
+                </a>
+            </div>
+        </div>
+    </template>
+
+    <!-- VIEW TEMPLATE: LOGIN -->
+    <template id="template-login">
+        <!-- Top Navigation Bar -->
+        <header class="w-full bg-white border-b border-outline-variant/30 sticky top-0 z-50">
+            <div class="flex items-center justify-between px-margin-mobile md:px-margin-desktop py-4 w-full max-w-container-max mx-auto">
+                <div class="flex items-center gap-2 cursor-pointer" onclick="navigateTo('home')">
+                    <!-- Premium Inline SVG Logo -->
+                    <svg class="h-10 w-auto" viewBox="0 0 180 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="2" y="2" width="36" height="36" rx="8" fill="#0A2540"/>
+                        <circle cx="16" cy="20" r="6" stroke="#ffffff" stroke-width="2.5" fill="none"/>
+                        <circle cx="24" cy="20" r="6" stroke="#FF8000" stroke-width="2.5" fill="none"/>
+                        <text x="48" y="27" font-family="'Plus Jakarta Sans', sans-serif" font-size="20" font-weight="800" fill="#000f22" letter-spacing="-0.03em">Labour<tspan fill="#FF8000">Hub</tspan></text>
+                    </svg>
+                </div>
+                <div class="flex gap-gutter">
+                    <a class="font-label-md text-label-md text-on-surface-variant hover:opacity-80 transition-opacity" href="#">Help Center</a>
+                    <a class="font-label-md text-label-md text-on-surface-variant hover:opacity-80 transition-opacity" href="#">Contact</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="flex-grow flex items-center justify-center px-margin-mobile py-12 bg-background">
+            <div class="w-full max-w-md">
+                <!-- Welcome Header (Mobile focus) -->
+                <div class="text-center mb-stack-lg md:hidden">
+                    <h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary-container mb-2">Welcome to LabourHub</h1>
+                    <p class="font-body-md text-body-md text-on-surface-variant">Connecting talent with opportunity seamlessly.</p>
+                </div>
+                <!-- Auth Card -->
+                <div class="bg-white custom-shadow rounded-xl p-6 md:p-stack-lg overflow-hidden border border-outline-variant/30">
+                    <!-- Tab Toggle -->
+                    <div class="flex border-b border-outline-variant mb-stack-lg">
+                        <button class="flex-1 py-3 text-center font-headline-md text-label-md transition-all active-tab" id="signup-tab" onclick="switchAuthTab('signup')">
+                            Sign Up
+                        </button>
+                        <button class="flex-1 py-3 text-center font-headline-md text-label-md text-on-surface-variant hover:text-primary transition-all" id="login-tab" onclick="switchAuthTab('login')">
+                            Login
+                        </button>
+                    </div>
+                    <div class="space-y-gutter">
+                        <!-- Heading -->
+                        <div>
+                            <h2 class="font-headline-md text-headline-md text-primary" id="form-title">Create your account</h2>
+                            <p class="font-body-md text-body-md text-on-surface-variant mt-1" id="form-subtitle">Join the community today.</p>
+                        </div>
+                        <!-- Input Fields -->
+                        <form class="space-y-stack-md" onsubmit="handleAuthSubmit(event)">
+                            <!-- Phone Number -->
+                            <div class="space-y-2">
+                                <label class="font-label-md text-label-md text-on-surface-variant" for="phone">Phone Number</label>
+                                <div class="flex gap-2">
+                                    <div class="relative w-24">
+                                        <select class="w-full h-12 bg-surface-container-low border border-outline-variant rounded-lg px-2 appearance-none focus:ring-1 focus:ring-secondary-container focus:border-secondary-container outline-none font-body-md text-sm">
+                                            <option value="+234">+234 NG</option>
+                                            <option value="+1">+1 US</option>
+                                            <option value="+44">+44 UK</option>
+                                            <option value="+91">+91 IN</option>
+                                        </select>
+                                        <span class="material-symbols-outlined absolute right-2 top-3 pointer-events-none text-on-surface-variant text-sm">expand_more</span>
+                                    </div>
+                                    <input required class="flex-1 h-12 bg-surface-container-low border border-outline-variant rounded-lg px-4 focus:ring-1 focus:ring-secondary-container focus:border-secondary-container outline-none font-body-md text-body-md" id="phone" placeholder="000 000 0000" type="tel">
+                                </div>
+                            </div>
+                            <!-- Gmail Address -->
+                            <div class="space-y-2">
+                                <label class="font-label-md text-label-md text-on-surface-variant" for="email">Gmail Address</label>
+                                <div class="relative">
+                                    <span class="material-symbols-outlined absolute left-3 top-3 text-on-surface-variant text-lg">mail</span>
+                                    <input required class="w-full h-12 bg-surface-container-low border border-outline-variant rounded-lg pl-10 pr-4 focus:ring-1 focus:ring-secondary-container focus:border-secondary-container outline-none font-body-md text-body-md" id="email" placeholder="name@gmail.com" type="email">
+                                </div>
+                            </div>
+                            <!-- Birth Date -->
+                            <div class="space-y-2">
+                                <label class="font-label-md text-label-md text-on-surface-variant" for="dob">Birth Date</label>
+                                <div class="relative">
+                                    <span class="material-symbols-outlined absolute left-3 top-3 text-on-surface-variant text-lg">calendar_today</span>
+                                    <input required class="w-full h-12 bg-surface-container-low border border-outline-variant rounded-lg pl-10 pr-4 focus:ring-1 focus:ring-secondary-container focus:border-secondary-container outline-none font-body-md text-body-md" id="dob" type="date">
+                                </div>
+                            </div>
+                            <!-- CTA Button -->
+                            <div class="pt-4">
+                                <button type="submit" class="w-full h-14 bg-secondary-container hover:bg-secondary text-white font-headline-md text-body-lg rounded-xl hover:opacity-95 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+                                    <span id="auth-btn-text">Continue</span>
+                                    <span class="material-symbols-outlined">arrow_forward</span>
+                                </button>
+                            </div>
+                            <!-- Legal Text -->
+                            <p class="font-label-sm text-label-sm text-center text-on-surface-variant px-4">
+                                By continuing, you agree to our 
+                                <a class="text-secondary hover:underline" href="#">Terms</a> and 
+                                <a class="text-secondary hover:underline" href="#">Privacy Policy</a>.
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Footer Component -->
+        <footer class="w-full bg-white border-t border-outline-variant py-gutter px-margin-mobile md:px-margin-desktop mt-auto">
+            <div class="max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-stack-md">
+                <span class="font-label-sm text-label-sm text-on-surface-variant">© 2024 LabourHub. Connecting talent with opportunity.</span>
+                <!-- Complete Social Links -->
+                <div class="flex gap-4">
+                    <a class="text-on-surface-variant hover:text-secondary transition-colors" href="https://wa.me/919876543210" target="_blank" aria-label="WhatsApp">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.246 2.248 3.484 5.232 3.484 8.412-.003 6.557-5.338 11.892-11.893 11.892-1.997-.001-3.951-.5-5.688-1.448l-6.309 1.656zm6.224-3.82c1.516.903 3.183 1.377 4.881 1.378 5.227 0 9.482-4.255 9.485-9.483.002-2.533-.985-4.914-2.779-6.708s-4.173-2.783-6.705-2.783c-5.228 0-9.485 4.254-9.487 9.482-.001 1.768.487 3.49 1.412 4.991l-.962 3.513 3.606-.946zm10.754-7.145c-.273-.137-1.613-.797-1.863-.888-.25-.09-.432-.137-.613.137-.182.273-.705.888-.864 1.07-.159.182-.318.205-.591.068-.273-.137-1.15-.423-2.19-1.352-.809-.722-1.354-1.615-1.513-1.888-.159-.273-.017-.42.12-.556.123-.122.273-.318.409-.477.137-.159.182-.273.273-.455.091-.182.046-.341-.023-.477-.068-.137-.613-1.477-.841-2.023-.222-.534-.447-.461-.613-.469l-.523-.008c-.182 0-.477.068-.727.341s-.954.932-.954 2.273c0 1.341.977 2.636 1.114 2.818.137.182 1.922 2.934 4.656 4.114.65.281 1.157.448 1.554.574.654.207 1.25.178 1.72.108.524-.078 1.613-.659 1.841-1.295.227-.636.227-1.182.159-1.295-.068-.113-.25-.182-.523-.318z"/></svg>
+                    </a>
+                    <a class="text-on-surface-variant hover:text-secondary transition-colors" href="https://facebook.com/labourhub" target="_blank" aria-label="Facebook">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"></path></svg>
+                    </a>
+                    <a class="text-on-surface-variant hover:text-secondary transition-colors" href="https://x.com/labourhub" target="_blank" aria-label="Twitter/X">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+                    </a>
+                    <a class="text-on-surface-variant hover:text-secondary transition-colors" href="https://youtube.com/labourhub" target="_blank" aria-label="YouTube">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>
+                    </a>
+                </div>
+                <div class="flex gap-gutter">
+                    <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+                    <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Terms of Service</a>
+                    <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Help Center</a>
+                </div>
+            </div>
+        </footer>
+    </template>
+
+    <!-- VIEW TEMPLATE: ACCOUNT SELECTION -->
+    <template id="template-account-selection">
+        <div class="flex flex-col min-h-screen items-center justify-center p-4 bg-background w-full">
+            <!-- Auth Container -->
+            <main class="w-full max-w-[448px] bg-white rounded-xl account-card-shadow overflow-hidden border border-outline-variant/30 transition-all duration-300">
+                <!-- Header Section -->
+                <header class="pt-10 pb-6 px-6 text-center flex flex-col items-center">
+                    <div class="mb-4 inline-block">
+                        <!-- Premium Inline SVG Logo -->
+                        <svg class="h-10 w-auto" viewBox="0 0 180 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="2" y="2" width="36" height="36" rx="8" fill="#0A2540"/>
+                            <circle cx="16" cy="20" r="6" stroke="#ffffff" stroke-width="2.5" fill="none"/>
+                            <circle cx="24" cy="20" r="6" stroke="#FF8000" stroke-width="2.5" fill="none"/>
+                            <text x="48" y="27" font-family="'Plus Jakarta Sans', sans-serif" font-size="20" font-weight="800" fill="#000f22" letter-spacing="-0.03em">Labour<tspan fill="#FF8000">Hub</tspan></text>
+                        </svg>
+                    </div>
+                    <h1 class="font-headline-md text-headline-md text-primary mb-1 font-bold">Choose an account</h1>
+                    <p class="font-label-md text-label-md text-on-surface-variant">to continue to LabourHub</p>
+                </header>
+                <!-- Account Picker List -->
+                <section class="border-t border-outline-variant/30">
+                    <!-- Account Item 1 -->
+                    <button onclick="navigateTo('profile', {id: 'marcus'})" class="w-full flex items-center gap-4 px-6 py-4 hover:bg-surface-container-low transition-colors duration-200 border-none outline-none group text-left">
+                        <div class="relative">
+                            <img class="w-10 h-10 rounded-full object-cover" alt="Marcus Chen Avatar" src="assets/marcus.png">
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-label-md text-label-md text-on-surface">Marcus Chen</p>
+                            <p class="font-label-sm text-label-sm text-on-surface-variant">m.chen@carpentry.in</p>
+                        </div>
+                        <div class="flex items-center gap-1 bg-primary-container/10 px-2 py-0.5 rounded-full">
+                            <span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                            <span class="font-label-sm text-label-sm text-primary">Signed in</span>
+                        </div>
+                    </button>
+                    <!-- Account Item 2 -->
+                    <button onclick="navigateTo('profile', {id: 'sarah'})" class="w-full flex items-center gap-4 px-6 py-4 border-t border-outline-variant/30 hover:bg-surface-container-low transition-colors duration-200 border-none outline-none group text-left">
+                        <div class="relative">
+                            <img class="w-10 h-10 rounded-full object-cover" alt="Sarah Jenkins Avatar" src="assets/sarah.png">
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-label-md text-label-md text-on-surface">Sarah Jenkins</p>
+                            <p class="font-label-sm text-label-sm text-on-surface-variant">s.jenkins@logistics.in</p>
+                        </div>
+                        <div class="opacity-0 group-hover:opacity-100 transition-opacity">
+                            <span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+                        </div>
+                    </button>
+                    <!-- Use Another Account Action -->
+                    <button onclick="navigateTo('login')" class="w-full flex items-center gap-4 px-6 py-4 border-t border-outline-variant/30 hover:bg-surface-container-low transition-colors duration-200 border-none outline-none group text-left">
+                        <div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center">
+                            <span class="material-symbols-outlined text-on-surface">account_circle</span>
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-label-md text-label-md text-on-surface">Use another account</p>
+                        </div>
+                        <div class="opacity-0 group-hover:opacity-100 transition-opacity">
+                            <span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+                        </div>
+                    </button>
+                </section>
+                <!-- Privacy & Terms Notice -->
+                <footer class="px-6 py-8">
+                    <p class="font-label-sm text-label-sm text-on-surface-variant text-center mb-6 leading-relaxed">
+                        To continue, Google will share your name, email address, language preference, and profile picture with LabourHub.
+                    </p>
+                    <!-- Social Buttons Section -->
+                    <div class="space-y-3">
+                        <!-- Google Button -->
+                        <button onclick="navigateTo('home')" class="w-full flex items-center justify-center gap-3 py-3 px-4 border border-outline-variant rounded-lg font-label-md text-label-md text-on-surface hover:bg-surface-container-low transition-all active:scale-[0.98]">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24">
+                                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+                                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+                                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"></path>
+                                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 12-4.53z" fill="#EA4335"></path>
+                            </svg>
+                            Continue with Google
+                        </button>
+                        <!-- Facebook Button -->
+                        <button onclick="navigateTo('home')" class="w-full flex items-center justify-center gap-3 py-3 px-4 bg-[#1877F2] rounded-lg font-label-md text-label-md text-white hover:opacity-90 transition-all active:scale-[0.98]">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"></path>
+                            </svg>
+                            Continue with Facebook
+                        </button>
+                    </div>
+                </footer>
+            </main>
+            <!-- Support Links -->
+            <div class="mt-8 flex gap-6 text-on-surface-variant">
+                <a class="font-label-sm text-label-sm hover:text-primary transition-colors" href="#">Help</a>
+                <a class="font-label-sm text-label-sm hover:text-primary transition-colors" href="#">Privacy</a>
+                <a class="font-label-sm text-label-sm hover:text-primary transition-colors" href="#">Terms</a>
+            </div>
+        </div>
+    </template>
+
+    <!-- VIEW TEMPLATE: REGISTER -->
+    <template id="template-register">
+        <!-- TopAppBar -->
+        <header class="w-full sticky top-0 bg-white shadow-sm z-50">
+            <div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+                <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('home')">
+                    <!-- Premium Inline SVG Logo -->
+                    <svg class="h-10 w-auto" viewBox="0 0 180 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="2" y="2" width="36" height="36" rx="8" fill="#0A2540"/>
+                        <circle cx="16" cy="20" r="6" stroke="#ffffff" stroke-width="2.5" fill="none"/>
+                        <circle cx="24" cy="20" r="6" stroke="#FF8000" stroke-width="2.5" fill="none"/>
+                        <text x="48" y="27" font-family="'Plus Jakarta Sans', sans-serif" font-size="20" font-weight="800" fill="#000f22" letter-spacing="-0.03em">Labour<tspan fill="#FF8000">Hub</tspan></text>
+                    </svg>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button onclick="navigateTo('login')" class="font-label-md text-primary hover:text-secondary transition-colors font-semibold">Login</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-grow flex flex-col items-center justify-center py-12 px-margin-mobile bg-background">
+            <!-- Hero Section Inside Main -->
+            <div class="text-center mb-stack-lg max-w-2xl">
+                <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-2 font-bold leading-tight">Register Your Skills and Find Opportunities</h1>
+                <p class="text-on-surface-variant font-body-md">Join over 50,000+ skilled workers across the country and get hired by top businesses today.</p>
+            </div>
+            <!-- Registration Form Card -->
+            <div class="w-full max-w-[800px] bg-white rounded-xl p-stack-lg form-shadow border border-outline-variant/30">
+                <form class="space-y-stack-md" id="worker-registration-form" onsubmit="handleRegistrationSubmit(event)">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+                        <!-- Full Name -->
+                        <div class="flex flex-col gap-2">
+                            <label class="font-label-md text-on-surface-variant" for="reg_full_name">Full Name</label>
+                            <div class="relative">
+                                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">person</span>
+                                <input class="w-full pl-10 pr-4 py-3 rounded-lg border border-outline-variant focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-all bg-transparent font-body-md" id="reg_full_name" placeholder="John Doe" required type="text">
+                            </div>
+                        </div>
+                        <!-- Phone Number -->
+                        <div class="flex flex-col gap-2">
+                            <label class="font-label-md text-on-surface-variant" for="reg_phone">Phone Number</label>
+                            <div class="relative">
+                                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">phone</span>
+                                <input class="w-full pl-10 pr-4 py-3 rounded-lg border border-outline-variant focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-all bg-transparent font-body-md" id="reg_phone" placeholder="+234 (555) 000-0000" required type="tel">
+                            </div>
+                        </div>
+                        <!-- Gmail -->
+                        <div class="flex flex-col gap-2">
+                            <label class="font-label-md text-on-surface-variant" for="reg_email">Gmail Address</label>
+                            <div class="relative">
+                                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">mail</span>
+                                <input class="w-full pl-10 pr-4 py-3 rounded-lg border border-outline-variant focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-all bg-transparent font-body-md" id="reg_email" placeholder="example@gmail.com" required type="email">
+                            </div>
+                        </div>
+                        <!-- WhatsApp Number -->
+                        <div class="flex flex-col gap-2">
+                            <label class="font-label-md text-on-surface-variant" for="reg_whatsapp">WhatsApp Number</label>
+                            <div class="relative">
+                                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">chat</span>
+                                <input class="w-full pl-10 pr-4 py-3 rounded-lg border border-outline-variant focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-all bg-transparent font-body-md" id="reg_whatsapp" placeholder="+234 (555) 000-0000" type="tel">
+                            </div>
+                        </div>
+                        <!-- Skill / Work Type Dropdown -->
+                        <div class="flex flex-col gap-2">
+                            <label class="font-label-md text-on-surface-variant" for="reg_skill">Skill / Work Type</label>
+                            <div class="relative">
+                                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">construction</span>
+                                <select class="w-full pl-10 pr-4 py-3 rounded-lg border border-outline-variant focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-all bg-white font-body-md appearance-none" id="reg_skill" required>
+                                    <option disabled selected value="">Select your trade</option>
+                                    <option value="construction">Construction Specialist</option>
+                                    <option value="driver">Professional Driver</option>
+                                    <option value="electrician">Electrician</option>
+                                    <option value="plumber">Plumber</option>
+                                    <option value="carpenter">Carpenter</option>
+                                    <option value="helper">Helper Services</option>
+                                </select>
+                            </div>
+                        </div>
+                        <!-- Experience Dropdown -->
+                        <div class="flex flex-col gap-2">
+                            <label class="font-label-md text-on-surface-variant" for="reg_experience">Years of Experience</label>
+                            <div class="relative">
+                                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">history_edu</span>
+                                <select class="w-full pl-10 pr-4 py-3 rounded-lg border border-outline-variant focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-all bg-white font-body-md appearance-none" id="reg_experience" required>
+                                    <option disabled selected value="">Select experience level</option>
+                                    <option value="0-2">0-2 Years</option>
+                                    <option value="3-5">3-5 Years</option>
+                                    <option value="5-8">5-8 Years</option>
+                                    <option value="8+">8+ Years</option>
+                                </select>
+                            </div>
+                        </div>
+                        <!-- Address -->
+                        <div class="flex flex-col gap-2 md:col-span-2">
+                            <label class="font-label-md text-on-surface-variant" for="reg_location">Address / Primary Location</label>
+                            <div class="relative">
+                                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">location_on</span>
+                                <input class="w-full pl-10 pr-4 py-3 rounded-lg border border-outline-variant focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-all bg-transparent font-body-md" id="reg_location" placeholder="City, State, Zip Code" required type="text">
+                            </div>
+                        </div>
+                        <!-- Expected Budget -->
+                        <div class="flex flex-col gap-2 md:col-span-2">
+                            <label class="font-label-md text-on-surface-variant" for="reg_salary">Expected Daily Budget / Salary (INR)</label>
+                            <div class="relative">
+                                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">payments</span>
+                                <input class="w-full pl-10 pr-4 py-3 rounded-lg border border-outline-variant focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-all bg-transparent font-body-md" id="reg_salary" placeholder="e.g. 150" required type="number">
+                            </div>
+                        </div>
+                        <!-- Professional Photo Upload Area -->
+                        <div class="flex flex-col gap-2 md:col-span-2">
+                            <label class="font-label-md text-on-surface-variant">Upload Worker Photo</label>
+                            <div class="custom-upload border-2 border-dashed border-outline-variant rounded-xl p-8 flex flex-col items-center justify-center transition-all cursor-pointer group hover:bg-[#fffbf7] hover:border-secondary" onclick="document.getElementById('reg-photo-upload').click()">
+                                <input accept="image/*" class="hidden" id="reg-photo-upload" type="file" onchange="handlePhotoUploadChange(this)">
+                                <div class="bg-surface-container-high p-4 rounded-full mb-3 group-hover:bg-secondary-fixed/30 transition-colors">
+                                    <span class="material-symbols-outlined text-primary text-3xl">image</span>
+                                </div>
+                                <p id="photo-upload-label" class="font-label-md text-primary font-semibold">Click to upload or drag and drop</p>
+                                <p id="photo-upload-sublabel" class="text-label-sm text-outline">PNG, JPG or JPEG (Max 5MB)</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pt-stack-md">
+                        <button class="w-full bg-secondary-container text-white font-headline-md py-4 rounded-xl shadow-lg hover:shadow-xl hover:bg-secondary active:scale-[0.98] transition-all flex items-center justify-center gap-3" type="submit">
+                            Register Now
+                            <span class="material-symbols-outlined">arrow_forward</span>
+                        </button>
+                        <p class="text-center text-label-sm text-outline mt-4">
+                            By clicking "Register Now", you agree to our <a class="text-secondary hover:underline" href="#">Terms of Service</a> and <a class="text-secondary hover:underline" href="#">Privacy Policy</a>.
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="w-full mt-auto bg-white border-t border-outline-variant/30">
+            <div class="flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop py-stack-lg max-w-container-max mx-auto space-y-stack-md md:space-y-0">
+                <div class="flex flex-col items-center md:items-start gap-2">
+                    <span class="font-headline-md text-headline-md font-bold text-primary cursor-pointer" onclick="navigateTo('home')">LabourHub</span>
+                    <p class="font-label-sm text-on-surface-variant text-center md:text-left">2026 devloped by Ankit</p>
+                </div>
+                <div class="flex flex-wrap justify-center gap-x-8 gap-y-2">
+                    <a class="font-label-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+                    <a class="font-label-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Terms of Service</a>
+                    <a class="font-label-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Help Center</a>
+                    <a class="font-label-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Contact Us</a>
+                </div>
+                <div class="flex gap-4">
+                    <!-- Complete Social Links -->
+                    <a class="text-outline hover:text-secondary transition-colors" href="https://wa.me/919876543210" target="_blank" aria-label="WhatsApp">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.246 2.248 3.484 5.232 3.484 8.412-.003 6.557-5.338 11.892-11.893 11.892-1.997-.001-3.951-.5-5.688-1.448l-6.309 1.656zm6.224-3.82c1.516.903 3.183 1.377 4.881 1.378 5.227 0 9.482-4.255 9.485-9.483.002-2.533-.985-4.914-2.779-6.708s-4.173-2.783-6.705-2.783c-5.228 0-9.485 4.254-9.487 9.482-.001 1.768.487 3.49 1.412 4.991l-.962 3.513 3.606-.946zm10.754-7.145c-.273-.137-1.613-.797-1.863-.888-.25-.09-.432-.137-.613.137-.182.273-.705.888-.864 1.07-.159.182-.318.205-.591.068-.273-.137-1.15-.423-2.19-1.352-.809-.722-1.354-1.615-1.513-1.888-.159-.273-.017-.42.12-.556.123-.122.273-.318.409-.477.137-.159.182-.273.273-.455.091-.182.046-.341-.023-.477-.068-.137-.613-1.477-.841-2.023-.222-.534-.447-.461-.613-.469l-.523-.008c-.182 0-.477.068-.727.341s-.954.932-.954 2.273c0 1.341.977 2.636 1.114 2.818.137.182 1.922 2.934 4.656 4.114.65.281 1.157.448 1.554.574.654.207 1.25.178 1.72.108.524-.078 1.613-.659 1.841-1.295.227-.636.227-1.182.159-1.295-.068-.113-.25-.182-.523-.318z"/></svg>
+                    </a>
+                    <a class="text-outline hover:text-secondary transition-colors" href="https://facebook.com/labourhub" target="_blank" aria-label="Facebook">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"></path></svg>
+                    </a>
+                    <a class="text-outline hover:text-secondary transition-colors" href="https://x.com/labourhub" target="_blank" aria-label="Twitter/X">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+                    </a>
+                    <a class="text-outline hover:text-secondary transition-colors" href="https://youtube.com/labourhub" target="_blank" aria-label="YouTube">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>
+                    </a>
+                </div>
+            </div>
+        </footer>
+    </template>
+
+</body>
+</html>

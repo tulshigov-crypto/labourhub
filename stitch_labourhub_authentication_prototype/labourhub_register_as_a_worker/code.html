@@ -1,0 +1,296 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Register as a Worker | LabourHub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#fbf1f1",
+                        "primary": "#000f22",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#43474d",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#eebd90",
+                        "on-background": "#1f1b1b",
+                        "on-primary-container": "#768dad",
+                        "on-error": "#ffffff",
+                        "tertiary-container": "#381d00",
+                        "on-tertiary-fixed-variant": "#613f1c",
+                        "on-primary-fixed": "#001c37",
+                        "surface": "#fff8f7",
+                        "secondary": "#964900",
+                        "surface-container-highest": "#eae0e0",
+                        "outline-variant": "#c4c6ce",
+                        "on-secondary-fixed": "#311300",
+                        "on-tertiary-fixed-variant": "#613f1c",
+                        "on-tertiary-fixed": "#2d1600",
+                        "primary-fixed-dim": "#b0c8eb",
+                        "surface-container-high": "#f0e6e6",
+                        "outline": "#74777e",
+                        "on-surface": "#1f1b1b",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#b0c8eb",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#f8eeee",
+                        "surface-container": "#f5ecec",
+                        "primary-fixed": "#d2e4ff",
+                        "surface-dim": "#e1d8d8",
+                        "error-container": "#ffdad6",
+                        "primary-container": "#0a2540",
+                        "on-secondary-fixed-variant": "#723600",
+                        "secondary-fixed": "#ffdcc7",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#314865",
+                        "tertiary": "#1a0b00",
+                        "secondary-container": "#ff8000",
+                        "on-secondary-container": "#5e2b00",
+                        "surface-tint": "#49607e",
+                        "surface-bright": "#fff8f7",
+                        "secondary-fixed-dim": "#ffb787",
+                        "error": "#ba1a1a",
+                        "background": "#fff8f7",
+                        "surface-variant": "#eae0e0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "stack-md": "16px",
+                        "stack-sm": "8px",
+                        "margin-desktop": "40px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "stack-lg": "32px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .form-shadow {
+            box-shadow: 0px 4px 20px rgba(10, 37, 64, 0.05);
+        }
+        .custom-upload:hover {
+            border-color: #ff8000;
+            background-color: #fffbf7;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-surface dark:bg-surface-dim shadow-sm z-50">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-3">
+<img alt="LabourHub Logo" class="h-10 w-10 object-contain" src="https://lh3.googleusercontent.com/aida/ADBb0ujwZkOk5cYTaARkCgSIM0BlmOqAYnyzfvzGn0zTgSui4PWVDbflNb48kclVEFc40muY9NJ-Dx2FD_qY_ZU-4ha5mbMFaLGKtGUDKvo9JzosIiTkfRHWjJYWJyaRihc1A-hBEWYZBu78VmJAnoUVXfjCS_eKfgAwtCMSmMtASgq6FWy5Z8V8XckKsJlXaFnFsSiFPVmnjkra-y7ymXCWJGLaQ-wpEyvaacXMy59y_G9cbmnqmYi-H9UPXUU">
+<span class="font-headline-lg text-headline-lg-mobile md:text-headline-lg font-bold text-primary">LabourHub</span>
+</div>
+
+<div class="flex items-center gap-4">
+<button class="hidden md:block font-label-md text-primary hover:text-secondary transition-colors">Login</button>
+
+</div>
+</div>
+</header>
+<main class="flex-grow flex flex-col items-center justify-center py-stack-lg px-margin-mobile">
+<!-- Hero Section Inside Main -->
+<div class="text-center mb-stack-lg max-w-2xl">
+<h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-2">Register Your Skills and Find Opportunities</h1>
+<p class="text-on-surface-variant font-body-md">Join over 50,000+ skilled workers across the country and get hired by top businesses today.</p>
+</div>
+<!-- Registration Form Card -->
+<div class="w-full max-w-[800px] bg-surface-container-lowest rounded-xl p-stack-lg form-shadow border border-outline-variant/30">
+<form class="space-y-stack-md" id="worker-registration" onsubmit="event.preventDefault(); alert('Registration Submitted!');">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Full Name -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-on-surface-variant" for="full_name">Full Name</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">person</span>
+<input class="w-full pl-10 pr-4 py-3 rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all bg-transparent font-body-md" id="full_name" placeholder="John Doe" required="" type="text">
+</div>
+</div>
+<!-- Phone Number -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-on-surface-variant" for="phone">Phone Number</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">phone</span>
+<input class="w-full pl-10 pr-4 py-3 rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all bg-transparent font-body-md" id="phone" placeholder="+1 (555) 000-0000" required="" type="tel">
+</div>
+</div>
+<!-- Gmail -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-on-surface-variant" for="email">Gmail Address</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">mail</span>
+<input class="w-full pl-10 pr-4 py-3 rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all bg-transparent font-body-md" id="email" placeholder="example@gmail.com" required="" type="email">
+</div>
+</div>
+<!-- WhatsApp Number -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-on-surface-variant" for="whatsapp">WhatsApp Number</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">chat</span>
+<input class="w-full pl-10 pr-4 py-3 rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all bg-transparent font-body-md" id="whatsapp" placeholder="+1 (555) 000-0000" type="tel">
+</div>
+</div>
+<!-- Skill / Work Type Dropdown -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-on-surface-variant" for="skill">Skill / Work Type</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">construction</span>
+<select class="w-full pl-10 pr-4 py-3 rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all bg-transparent font-body-md appearance-none" id="skill" required="">
+<option disabled="" selected="" value="">Select your trade</option>
+<option value="construction">Construction</option>
+<option value="driver">Professional Driver</option>
+<option value="electrician">Electrician</option>
+<option value="plumber">Plumber</option>
+<option value="carpenter">Carpenter</option>
+<option value="painter">Painter</option>
+</select>
+</div>
+</div>
+<!-- Experience Dropdown -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-on-surface-variant" for="experience">Years of Experience</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">history_edu</span>
+<select class="w-full pl-10 pr-4 py-3 rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all bg-transparent font-body-md appearance-none" id="experience" required="">
+<option disabled="" selected="" value="">Select experience level</option>
+<option value="0-2">0-2 Years</option>
+<option value="3-5">3-5 Years</option>
+<option value="5-8">5-8 Years</option>
+<option value="8+">8+ Years</option>
+</select>
+</div>
+</div>
+<!-- Address -->
+<div class="flex flex-col gap-2 md:col-span-2">
+<label class="font-label-md text-on-surface-variant" for="location">Address / Primary Location</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">location_on</span>
+<input class="w-full pl-10 pr-4 py-3 rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all bg-transparent font-body-md" id="location" placeholder="City, State, Zip Code" required="" type="text">
+</div>
+</div>
+<!-- Expected Salary -->
+<div class="flex flex-col gap-2 md:col-span-2">
+<label class="font-label-md text-on-surface-variant" for="salary">Expected Daily Budget / Salary (USD)</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">payments</span>
+<input class="w-full pl-10 pr-4 py-3 rounded-lg border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all bg-transparent font-body-md" id="salary" placeholder="e.g. 150" required="" type="number">
+</div>
+</div>
+<!-- Professional Photo Upload Area -->
+<div class="flex flex-col gap-2 md:col-span-2">
+<label class="font-label-md text-on-surface-variant">Upload Worker Photo</label>
+<div class="custom-upload border-2 border-dashed border-outline-variant rounded-xl p-8 flex flex-col items-center justify-center transition-all cursor-pointer group" onclick="document.getElementById('photo-upload').click()">
+<input accept="image/*" class="hidden" id="photo-upload" type="file">
+<div class="bg-surface-container-high p-4 rounded-full mb-3 group-hover:bg-secondary-fixed/30 transition-colors">
+<span class="material-symbols-outlined text-primary text-3xl">image</span>
+</div>
+<p class="font-label-md text-primary">Click to upload or drag and drop</p>
+<p class="text-label-sm text-outline">PNG, JPG or JPEG (Max 5MB)</p>
+</div>
+</div>
+</div>
+<div class="pt-stack-md">
+<button class="w-full bg-secondary-container text-on-secondary-container font-headline-md py-4 rounded-xl shadow-lg hover:shadow-xl hover:scale-[1.01] active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-3" type="submit">
+                        Register Now
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<p class="text-center text-label-sm text-outline mt-4">
+                        By clicking "Register Now", you agree to our <a class="text-secondary hover:underline" href="#">Terms of Service</a> and <a class="text-secondary hover:underline" href="#">Privacy Policy</a>.
+                    </p>
+</div>
+</form>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-auto bg-surface-container-lowest dark:bg-surface-container">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop py-stack-lg max-w-container-max mx-auto space-y-stack-md md:space-y-0">
+<div class="flex flex-col items-center md:items-start gap-2">
+<span class="font-headline-md text-headline-md font-bold text-primary">LabourHub</span>
+<p class="font-label-sm text-on-surface-variant text-center md:text-left">© 2024 LabourHub. All rights reserved.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-x-8 gap-y-2">
+<a class="font-label-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Terms of Service</a>
+<a class="font-label-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Help Center</a>
+<a class="font-label-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Contact Us</a>
+</div>
+<div class="flex gap-4">
+<a class="text-outline hover:text-primary transition-colors" href="#">
+<svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"></path></svg>
+</a>
+<a class="text-outline hover:text-primary transition-colors" href="#">
+<svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.84 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"></path></svg>
+</a>
+<a class="text-outline hover:text-primary transition-colors" href="#">
+<svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+<path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path>
+</svg>
+</a></div>
+</div>
+</footer>
+<script>
+        // Micro-interaction for file upload preview
+        const photoInput = document.getElementById('photo-upload');
+        const uploadArea = photoInput.closest('.custom-upload');
+        
+        photoInput.addEventListener('change', function(e) {
+            if (this.files && this.files[0]) {
+                const fileName = this.files[0].name;
+                uploadArea.querySelector('p.font-label-md').textContent = `File selected: ${fileName}`;
+                uploadArea.querySelector('p.text-label-sm').textContent = 'Click to change photo';
+                uploadArea.style.borderColor = '#000f22';
+            }
+        });
+
+        // Dropdown focus styling logic
+        const selects = document.querySelectorAll('select');
+        selects.forEach(select => {
+            select.addEventListener('change', () => {
+                select.classList.add('text-primary');
+            });
+        });
+    </script>
+
+
+
+
+</body></html>

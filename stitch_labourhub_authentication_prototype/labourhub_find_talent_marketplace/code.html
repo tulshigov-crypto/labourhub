@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LabourHub - Find Skilled Talent</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error": "#ba1a1a",
+                        "background": "#fff8f7",
+                        "on-secondary-container": "#5e2b00",
+                        "surface-dim": "#e1d8d8",
+                        "outline-variant": "#c4c6ce",
+                        "surface-bright": "#fff8f7",
+                        "on-tertiary-fixed": "#2d1600",
+                        "outline": "#74777e",
+                        "surface-container-highest": "#eae0e0",
+                        "on-secondary-fixed": "#311300",
+                        "inverse-primary": "#b0c8eb",
+                        "secondary-container": "#ff8000",
+                        "on-primary-fixed": "#001c37",
+                        "surface-tint": "#49607e",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#964900",
+                        "on-tertiary-container": "#ae835a",
+                        "surface": "#fff8f7",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#43474d",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#0a2540",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#f8eeee",
+                        "on-surface": "#1f1b1b",
+                        "on-background": "#1f1b1b",
+                        "tertiary-fixed-dim": "#eebd90",
+                        "inverse-surface": "#342f30",
+                        "on-primary-fixed-variant": "#314865",
+                        "tertiary-fixed": "#ffdcbe",
+                        "secondary-fixed": "#ffdcc7",
+                        "on-tertiary-fixed-variant": "#613f1c",
+                        "primary": "#000f22",
+                        "on-primary-container": "#768dad",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#fbf1f1",
+                        "tertiary-container": "#381d00",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#ffb787",
+                        "on-secondary-fixed-variant": "#723600",
+                        "primary-fixed": "#d2e4ff",
+                        "surface-variant": "#eae0e0",
+                        "surface-container": "#f5ecec",
+                        "on-primary": "#ffffff",
+                        "tertiary": "#1a0b00",
+                        "surface-container-high": "#f0e6e6",
+                        "primary-fixed-dim": "#b0c8eb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "40px",
+                        "container-max": "1280px",
+                        "margin-mobile": "16px",
+                        "unit": "8px",
+                        "stack-lg": "32px",
+                        "gutter": "24px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #fff8f7; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .card-shadow { box-shadow: 0px 4px 20px rgba(10, 37, 64, 0.05); }
+        .custom-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #FF8000;
+            cursor: pointer;
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="text-on-background">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 bg-surface dark:bg-surface-container shadow-sm flex items-center justify-between px-margin-desktop py-4">
+<div class="flex items-center gap-8">
+<a class="flex items-center gap-2" href="#">
+<img alt="LabourHub Logo" class="h-10 w-auto" src="https://lh3.googleusercontent.com/aida/ADBb0ujwZkOk5cYTaARkCgSIM0BlmOqAYnyzfvzGn0zTgSui4PWVDbflNb48kclVEFc40muY9NJ-Dx2FD_qY_ZU-4ha5mbMFaLGKtGUDKvo9JzosIiTkfRHWjJYWJyaRihc1A-hBEWYZBu78VmJAnoUVXfjCS_eKfgAwtCMSmMtASgq6FWy5Z8V8XckKsJlXaFnFsSiFPVmnjkra-y7ymXCWJGLaQ-wpEyvaacXMy59y_G9cbmnqmYi-H9UPXUU"/>
+</a>
+<!-- Search Bar on Left -->
+<div class="hidden md:flex items-center bg-surface-container-low border border-outline-variant rounded-lg px-4 py-2 w-96 gap-3 focus-within:border-secondary transition-colors">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md w-full p-0" placeholder="Search skilled labor..." type="text"/>
+</div>
+</div>
+<nav class="flex items-center gap-6">
+<div class="hidden lg:flex items-center gap-4">
+<button class="flex items-center gap-2 text-on-surface-variant font-label-md hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="language">language</span>
+<span>EN</span>
+</button>
+<button class="flex items-center gap-2 text-on-surface-variant font-label-md hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span>USD ($)</span>
+</button>
+</div>
+<div class="h-8 w-px bg-outline-variant hidden lg:block mx-2"></div>
+<button class="flex items-center gap-2 active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="account_circle" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+<span class="hidden md:block font-label-md text-primary">Marcus Profile</span>
+</button>
+</nav>
+</header>
+<div class="flex pt-24 min-h-screen">
+<!-- SideNavBar -->
+<aside class="hidden lg:flex flex-col fixed left-0 top-0 h-full z-40 bg-surface-container-low dark:bg-surface-container border-r border-outline-variant dark:border-outline docked left-0 w-64 pt-20">
+<div class="p-6">
+<h2 class="font-headline-md text-headline-md text-primary font-bold mb-1">Filters</h2>
+<p class="font-label-md text-on-surface-variant opacity-70 mb-8">Refine your search</p>
+<div class="space-y-2">
+<a class="flex items-center gap-3 bg-secondary-container text-on-secondary-container rounded-lg p-3 mx-0 active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="category">category</span>
+<span class="font-label-md">Home</span>
+</a>
+</div>
+<div class="mt-10">
+<h3 class="font-label-md text-primary uppercase tracking-wider mb-4 opacity-80">Budget Filter</h3>
+<div class="space-y-6 px-2">
+<div>
+<div class="flex justify-between mb-2">
+<span class="font-label-sm text-on-surface-variant">Min: $100</span>
+<span class="font-label-sm text-on-surface-variant">Max: $5000</span>
+</div>
+<input class="w-full h-2 bg-outline-variant rounded-lg appearance-none cursor-pointer custom-range" max="5000" min="100" type="range" value="1200"/>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-surface p-3 rounded-lg border border-outline-variant">
+<span class="block text-[10px] text-outline uppercase font-bold">Min Range</span>
+<span class="text-on-surface font-label-md">$100</span>
+</div>
+<div class="bg-surface p-3 rounded-lg border border-outline-variant">
+<span class="block text-[10px] text-outline uppercase font-bold">Max Range</span>
+<span class="text-on-surface font-label-md">$2500</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-10">
+<button class="w-full bg-[#FF8000] text-white py-4 rounded-xl font-headline-md hover:brightness-110 active:scale-[0.98] transition-all shadow-md">
+                        Apply Filters
+                    </button>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 lg:ml-64 px-margin-desktop pb-20">
+<div class="max-w-container-max mx-auto py-8">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary mb-2">Available Workers</h1>
+<p class="font-body-md text-on-surface-variant">Showing 1,248 verified professionals near you</p>
+</div>
+<div class="flex items-center gap-4">
+<span class="font-label-md text-on-surface-variant">Sort by:</span>
+<div class="relative group">
+<button class="flex items-center gap-2 bg-surface-container-high px-4 py-2 rounded-lg font-label-md text-primary border border-outline-variant hover:border-secondary transition-all">
+                                Top Rated
+                                <span class="material-symbols-outlined">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bento-inspired Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest rounded-[24px] overflow-hidden card-shadow group border border-outline-variant/30 hover:border-secondary transition-all duration-300">
+<div class="relative h-64 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A portrait of a skilled male carpenter with a friendly expression, wearing a yellow safety vest and protective eyewear in a bright woodworking workshop. The lighting is soft and natural, emphasizing the professional and trustworthy atmosphere of the craft. The overall aesthetic is modern, high-contrast, and clean, aligning with a premium corporate service platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuANA2qFLX5e2gOBCmPoclckDMJk7vY0GjK4jNqw905RxG_KHiQ1R6l6pIVcbhfpCWsUlBJyJrYCryOfGTdG35_PlXjvyzd_dAjwFbUjZNHiKKuognCWCSMbZl928DE7jiW3cvPy6n5mtsUYw8kKvDAtH8438UnFCL_Wj1KyL2soi8xsyCCrV-IG6IZXvoLAA-HspC79a095Pg9pi2UWEwccjXvUd9Yx-hqElm2erfSqAt-bZROdmIOpzzy5Qy67drJscNfpOZIdrTE"/>
+<div class="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-2">
+<span class="w-2 h-2 bg-green-500 rounded-full"></span>
+<span class="text-[10px] font-bold uppercase text-on-surface">Online</span>
+</div>
+<div class="absolute top-4 right-4 bg-primary text-white p-2 rounded-full shadow-lg">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-headline-md text-primary">Marcus Chen</h3>
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md font-bold">4.9</span>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-md mb-4">Master Carpenter</p>
+<div class="flex gap-2 mb-6 flex-wrap">
+<span class="bg-surface-container px-3 py-1 rounded-lg text-label-sm text-on-surface-variant border border-outline-variant/20">8+ Yrs Exp</span>
+<span class="bg-surface-container px-3 py-1 rounded-lg text-label-sm text-on-surface-variant border border-outline-variant/20">Cabinetry</span>
+</div>
+<div class="flex items-center justify-between pt-6 border-t border-outline-variant/30">
+<div>
+<span class="block text-[10px] text-outline uppercase font-bold">Estimated Rate</span>
+<span class="text-primary font-headline-md font-bold text-xl">$800 - $1,200</span>
+</div>
+<button class="bg-[#FF8000] text-white px-6 py-3 rounded-xl font-label-md hover:brightness-110 active:scale-95 transition-all shadow-sm">
+                                    Hire Now
+                                </button>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest rounded-[24px] overflow-hidden card-shadow group border border-outline-variant/30 hover:border-secondary transition-all duration-300">
+<div class="relative h-64 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A professional female electrician in her late 20s wearing work overalls, holding professional tools in a clean, modern electrical control room. The setting is professionally lit with cool industrial tones, highlighting precision and expertise. The image maintains a minimalist corporate aesthetic with deep blues and crisp whites, capturing a sense of reliability and modern skill." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCx_ArAcH_5V1yNAyLCo7IiZioiyF4I8BzYsti09whtEmMBsTEeg1ND4OpM6jBNkEFFozrmTo8GUGJxox9tXdo2R9J_0D4-ShRB4ql0iLR4xQ0W6kbkphDfHoxrmoCJLFKFcnyBGS74lCBvGXHT24XeI22Hy7fHU9o5CED3Rv9uKjtDQTa1yja6DPJ35KnG5zotoGn3O1h-YDvGaus0tI_RA3QXtH4h_4OEP1Ed34yDS1cD_vwfJz-GW_ZbLKOGPFmaGJyQi-Gq4lM"/>
+<div class="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-2">
+<span class="w-2 h-2 bg-gray-400 rounded-full"></span>
+<span class="text-[10px] font-bold uppercase text-on-surface">Offline</span>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-headline-md text-primary">Sarah Jenkins</h3>
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md font-bold">4.8</span>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-md mb-4">Site Supervisor</p>
+<div class="flex gap-2 mb-6 flex-wrap">
+<span class="bg-surface-container px-3 py-1 rounded-lg text-label-sm text-on-surface-variant border border-outline-variant/20">12+ Yrs Exp</span>
+<span class="bg-surface-container px-3 py-1 rounded-lg text-label-sm text-on-surface-variant border border-outline-variant/20">OSHA Certified</span>
+</div>
+<div class="flex items-center justify-between pt-6 border-t border-outline-variant/30">
+<div>
+<span class="block text-[10px] text-outline uppercase font-bold">Estimated Rate</span>
+<span class="text-primary font-headline-md font-bold text-xl">$1,500 - $2,200</span>
+</div>
+<button class="bg-[#FF8000] text-white px-6 py-3 rounded-xl font-label-md hover:brightness-110 active:scale-95 transition-all shadow-sm">
+                                    Hire Now
+                                </button>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest rounded-[24px] overflow-hidden card-shadow group border border-outline-variant/30 hover:border-secondary transition-all duration-300">
+<div class="relative h-64 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A portrait of an industrial technician in a high-tech manufacturing facility. He is focused and professional, wearing clean gear. The background is slightly blurred with glowing indicators of high-end machinery, bathed in soft blue and white laboratory lighting. The atmosphere is efficient, clean, and technologically advanced, echoing a modern hiring platform's premium branding." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCW2hKBjHiBjYdFwLemjEE976JRGt8oH1eUocS5uVpYfJB_3kBDqosVB2G3LuhLTfgTgjam8kpm2OeY3MmTd1s0eOjnEmDEnr1ZHmCQQDBNfPFgozEGuYIyKxPFctal8CIv0zZgIYTvUJZ2a48dTNpD9_VcDfuBfm0aY4dSwqvD1ENWxMd072toOXNY-bMQub6LNthsK8zjBcQyst1stM7Y1Dp8zB4l2F0bQca5fbYYNjqFqkc_18e6egbztZfQJ3vBQ2dc9xcxwiM"/>
+<div class="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-2">
+<span class="w-2 h-2 bg-green-500 rounded-full"></span>
+<span class="text-[10px] font-bold uppercase text-on-surface">Online</span>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-headline-md text-primary">David Okafor</h3>
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md font-bold">5.0</span>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-md mb-4">Industrial Electrician</p>
+<div class="flex gap-2 mb-6 flex-wrap">
+<span class="bg-surface-container px-3 py-1 rounded-lg text-label-sm text-on-surface-variant border border-outline-variant/20">5+ Yrs Exp</span>
+<span class="bg-surface-container px-3 py-1 rounded-lg text-label-sm text-on-surface-variant border border-outline-variant/20">PLC Expert</span>
+</div>
+<div class="flex items-center justify-between pt-6 border-t border-outline-variant/30">
+<div>
+<span class="block text-[10px] text-outline uppercase font-bold">Estimated Rate</span>
+<span class="text-primary font-headline-md font-bold text-xl">$1,000 - $1,800</span>
+</div>
+<button class="bg-[#FF8000] text-white px-6 py-3 rounded-xl font-label-md hover:brightness-110 active:scale-95 transition-all shadow-sm">
+                                    Hire Now
+                                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="flex justify-center mt-12 gap-2">
+<button class="w-10 h-10 rounded-lg border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 rounded-lg bg-primary text-white font-label-md">1</button>
+<button class="w-10 h-10 rounded-lg border border-outline-variant font-label-md hover:bg-surface-container transition-colors">2</button>
+<button class="w-10 h-10 rounded-lg border border-outline-variant font-label-md hover:bg-surface-container transition-colors">3</button>
+<span class="px-2 self-end">...</span>
+<button class="w-10 h-10 rounded-lg border border-outline-variant font-label-md hover:bg-surface-container transition-colors">24</button>
+<button class="w-10 h-10 rounded-lg border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="w-full mt-auto bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container w-full flex flex-col md:flex-row justify-between items-center px-margin-desktop py-stack-lg gap-gutter">
+<div class="flex flex-col gap-2">
+<span class="font-headline-md text-headline-md text-on-primary font-bold">LabourHub</span>
+<p class="font-label-sm opacity-80">© 2024 LabourHub. All rights reserved.</p>
+</div>
+<div class="flex gap-8">
+<a class="font-label-sm opacity-80 hover:opacity-100 hover:underline transition-opacity cursor-pointer" href="#">Privacy</a>
+<a class="font-label-sm opacity-80 hover:opacity-100 hover:underline transition-opacity cursor-pointer" href="#">Terms</a>
+<a class="font-label-sm opacity-80 hover:opacity-100 hover:underline transition-opacity cursor-pointer" href="#">Help</a>
+</div>
+<div class="flex gap-4">
+<button class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-sm">public</span>
+</button>
+<button class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-sm">share</span>
+</button>
+</div>
+</footer>
+<script>
+        // Micro-interaction for range slider
+        const rangeInput = document.querySelector('.custom-range');
+        if(rangeInput) {
+            rangeInput.addEventListener('input', (e) => {
+                const val = e.target.value;
+                const maxVal = document.querySelectorAll('.font-label-md')[1]; // Second label in budget
+                if(maxVal) maxVal.textContent = `$${val}`;
+            });
+        }
+
+        // Search bar focus effect
+        const searchInput = document.querySelector('input[type="text"]');
+        if(searchInput) {
+            searchInput.addEventListener('focus', () => {
+                searchInput.parentElement.classList.add('shadow-lg', 'scale-[1.02]');
+            });
+            searchInput.addEventListener('blur', () => {
+                searchInput.parentElement.classList.remove('shadow-lg', 'scale-[1.02]');
+            });
+        }
+    </script>
+</body></html>

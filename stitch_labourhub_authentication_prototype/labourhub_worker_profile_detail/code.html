@@ -1,0 +1,287 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Worker Details - LabourHub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#f5ecec",
+                    "on-secondary-container": "#5e2b00",
+                    "on-surface-variant": "#43474d",
+                    "on-secondary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "background": "#fff8f7",
+                    "surface-variant": "#eae0e0",
+                    "on-error": "#ffffff",
+                    "tertiary-container": "#381d00",
+                    "primary-container": "#0a2540",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed": "#001c37",
+                    "on-secondary-fixed": "#311300",
+                    "on-tertiary-fixed": "#2d1600",
+                    "surface-tint": "#49607e",
+                    "surface-container-low": "#fbf1f1",
+                    "surface-bright": "#fff8f7",
+                    "tertiary": "#1a0b00",
+                    "inverse-surface": "#342f30",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#ffb787",
+                    "on-secondary-fixed-variant": "#723600",
+                    "tertiary-fixed": "#ffdcbe",
+                    "on-tertiary-container": "#ae835a",
+                    "surface-container-high": "#f0e6e6",
+                    "on-tertiary-fixed-variant": "#613f1c",
+                    "secondary-container": "#ff8000",
+                    "primary-fixed": "#d2e4ff",
+                    "inverse-on-surface": "#f8eeee",
+                    "error": "#ba1a1a",
+                    "surface-container-highest": "#eae0e0",
+                    "on-primary-container": "#768dad",
+                    "primary": "#000f22",
+                    "on-primary-fixed-variant": "#314865",
+                    "outline-variant": "#c4c6ce",
+                    "tertiary-fixed-dim": "#eebd90",
+                    "secondary-fixed": "#ffdcc7",
+                    "on-primary": "#ffffff",
+                    "primary-fixed-dim": "#b0c8eb",
+                    "surface-dim": "#e1d8d8",
+                    "secondary": "#964900",
+                    "surface": "#fff8f7",
+                    "inverse-primary": "#b0c8eb",
+                    "outline": "#74777e",
+                    "on-surface": "#1f1b1b",
+                    "on-background": "#1f1b1b"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "margin-mobile": "16px",
+                    "stack-sm": "8px",
+                    "stack-lg": "32px",
+                    "gutter": "24px",
+                    "container-max": "1280px",
+                    "stack-md": "16px",
+                    "margin-desktop": "40px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "body-lg": ["Inter"],
+                    "display-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #fff8f7;
+            font-family: 'Inter', sans-serif;
+            color: #1f1b1b;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .shadow-soft {
+            box-shadow: 0px 4px 20px rgba(10, 37, 64, 0.05);
+        }
+        .worker-card-gradient {
+            background: linear-gradient(180deg, #0a2540 0%, #000f22 100%);
+        }
+    </style>
+</head>
+<body class="bg-background min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-background dark:bg-primary-container flex justify-between items-center px-margin-mobile h-16 w-full shadow-none">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 transition-transform text-primary dark:text-primary-fixed">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDW3J9aMfUOVuina22fYWx7AbKoNwn97DWHwte0n65xARbunIegjfAQ_wVKFWb1SUZzuuIPiO7xZK_dkzCHdfQj-kAoSeoO41ju6XM7ZpXr1zk8_YPUH1k6L3YmfyA6Msc0H8PdVPBZIGLrWHtpTXK3-8O4P6noqTatuwEOKOL4BwHvpouwHfLnLFGzJWIO-x7XyMS36CGdQ-wQKpqhLv8N0exrePXD4qpbOxolXkhr2bbeGuc7ouikZFRh0MqRWM5T10DAY_4ibPA" alt="LabourHub Logo" class="h-8 w-auto object-contain">
+</div>
+<div class="flex items-center">
+<button class="active:scale-95 transition-transform text-primary dark:text-primary-fixed">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+</div>
+</header>
+<main class="pt-24 px-margin-mobile max-w-container-max mx-auto transition-all duration-700 opacity-100 translate-y-0">
+<!-- Profile Header -->
+<section class="flex flex-col items-center mb-stack-lg">
+<div class="relative">
+<div class="w-32 h-32 md:w-48 md:h-48 rounded-full border-4 border-white shadow-soft overflow-hidden">
+<img alt="Samuel Oko" class="w-full h-full object-cover" data-alt="A professional portrait of a skilled African technician in his late 30s with a confident and friendly expression. He is wearing clean work attire, set against a bright, airy office background with soft daylight. The image has a high-end, modern minimalist feel with warm skin tones and crisp details, reflecting a professional and trustworthy worker identity for an enterprise platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_iwC90VbQigyg1OB4H-_NWX6v-NDwHWUqZY6lFc9pwuPGfZn4wPqM7hc1G-5MyEOt5wnfdy3KRTnvEbNc-gyhbND8GjYi4QJIvUcEzj54buNqj2WRnVVQfjPN-F_acZwaCz1s5IPTCykBdYvx7rJaLEcmV5j0ycRO6HEav-A1orR4HJIyMsBhIQbCJgrZuc1KgVdNjEj0pviW_5b3olK8Pi8T4neZF2Sc_rLldJbPrQSNHhRoRnuTvyGMY9Js3kTci-_Pi9cZLL8">
+</div>
+<div class="absolute bottom-2 right-2 w-6 h-6 bg-green-500 border-4 border-white rounded-full"></div>
+</div>
+<div class="mt-stack-md text-center">
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary">Samuel Oko</h1>
+<div class="flex items-center justify-center gap-1 mt-1 text-secondary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="">Verified Professional</span>
+</div>
+</div>
+</section>
+<!-- Bento Grid Details -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Details Column -->
+<div class="md:col-span-2 space-y-gutter">
+<div class="bg-white rounded-xl p-gutter shadow-soft border border-surface-variant/20">
+<h2 class="font-headline-md text-headline-md text-primary mb-stack-lg">Details</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-stack-lg">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined">engineering</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Skill/Work Type</p>
+<p class="font-body-md text-body-md text-primary font-semibold">Professional Electrician</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined">history_edu</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Experience</p>
+<p class="font-body-md text-body-md text-primary font-semibold">8+ Years</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Address</p>
+<p class="font-body-md text-body-md text-primary font-semibold">Enugu, Nigeria</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Last Online Seen</p>
+<p class="font-body-md text-body-md text-primary font-semibold">Active 5 minutes ago</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Bio / About Section (Generated) -->
+<div class="bg-white rounded-xl p-gutter shadow-soft border border-surface-variant/20">
+<h2 class="font-headline-md text-headline-md text-primary mb-stack-md">About Samuel</h2>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                        Dedicated and highly skilled electrician with a proven track record of delivering safe and efficient electrical solutions for residential and commercial projects. Specialist in complex wiring systems, power distribution, and renewable energy installations. Committed to excellence and safety standards in every job.
+                    </p>
+</div>
+</div>
+<!-- Stats & Contact Card -->
+<div class="space-y-gutter">
+<div class="bg-primary-container text-on-primary rounded-xl p-gutter shadow-lg">
+<h3 class="font-label-md text-label-md text-primary-fixed uppercase tracking-wider mb-stack-md">Contact Information</h3>
+<div class="flex items-center gap-3 py-stack-md border-b border-white/10">
+<span class="material-symbols-outlined text-primary-fixed">call</span>
+<span class="font-body-md text-body-md">+234 812 345 6789</span>
+</div>
+<div class="flex items-center gap-3 py-stack-md">
+<span class="material-symbols-outlined text-primary-fixed">mail</span>
+<span class="font-body-md text-body-md">s.oko@labourhub.com</span>
+</div>
+<div class="mt-stack-lg grid grid-cols-2 gap-stack-sm">
+<div class="bg-white/5 rounded-lg p-3 text-center">
+<p class="text-display-sm font-bold text-white">4.9</p>
+<p class="text-label-sm text-primary-fixed">Rating</p>
+</div>
+<div class="bg-white/5 rounded-lg p-3 text-center">
+<p class="text-display-sm font-bold text-white">124</p>
+<p class="text-label-sm text-primary-fixed">Jobs Done</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-gutter border border-surface-variant/50">
+<p class="font-label-md text-label-md text-primary mb-stack-sm">Service Area</p>
+<div class="w-full h-40 rounded-lg overflow-hidden grayscale">
+<img class="w-full h-full object-cover" data-alt="A clean, minimalist abstract map representation of an urban cityscape in Nigeria. The map uses a monochrome blue and grey palette with soft geometric lines and circular markers representing service zones. The lighting is soft and corporate, fitting a professional hiring dashboard aesthetic." data-location="Enugu" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7c4_X4JdQtbMkj35fWap3dtGGvL_oGrnhjJShp2P2CvyaN7Hnhf4sCO6dQT-i7gV2J9dx5tx5SOG9t3zBcMWO1__ZXWTBVnSSN85cS0VJiOIfvVx4dAea3AuoDZEe-v0ox71YpQF79iiQJ1pZhVaMvm3_D5ihBs1Rfg81Iy5qntaZqpDaOAVlPHrzTZobhA5WE-8RGfBInyQ32ZNi6XxxzI1IJ5DJy-Ps_FttuU6e6078Nqgc_7avvkQiTXNGdnbrwJjtx6200Dk">
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Action Bar (WhatsApp Focus) -->
+<div class="fixed bottom-0 left-0 w-full z-50 bg-white/80 backdrop-blur-md px-margin-mobile py-stack-md border-t border-surface-variant">
+<div class="max-w-container-max mx-auto flex items-center justify-between gap-gutter">
+<button class="flex flex-col items-center justify-center text-on-surface-variant active:scale-95 transition-transform">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-label-sm text-label-sm">Save</span>
+</button>
+<a class="flex-1 bg-[#25D366] hover:bg-[#20bd5a] text-white flex items-center justify-center gap-3 py-4 rounded-xl font-bold shadow-lg active:scale-[0.98] transition-all" href="https://wa.me/2348123456789">
+<svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+<path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.246 2.248 3.484 5.232 3.484 8.412-.003 6.557-5.338 11.892-11.893 11.892-1.997-.001-3.951-.5-5.688-1.448l-6.309 1.656zm6.224-3.82c1.516.903 3.183 1.377 4.881 1.378 5.227 0 9.482-4.255 9.485-9.483.002-2.533-.985-4.914-2.779-6.708s-4.173-2.783-6.705-2.783c-5.228 0-9.485 4.254-9.487 9.482-.001 1.768.487 3.49 1.412 4.991l-.962 3.513 3.606-.946zm10.754-7.145c-.273-.137-1.613-.797-1.863-.888-.25-.09-.432-.137-.613.137-.182.273-.705.888-.864 1.07-.159.182-.318.205-.591.068-.273-.137-1.15-.423-2.19-1.352-.809-.722-1.354-1.615-1.513-1.888-.159-.273-.017-.42.12-.556.123-.122.273-.318.409-.477.137-.159.182-.273.273-.455.091-.182.046-.341-.023-.477-.068-.137-.613-1.477-.841-2.023-.222-.534-.447-.461-.613-.469l-.523-.008c-.182 0-.477.068-.727.341s-.954.932-.954 2.273c0 1.341.977 2.636 1.114 2.818.137.182 1.922 2.934 4.656 4.114.65.281 1.157.448 1.554.574.654.207 1.25.178 1.72.108.524-.078 1.613-.659 1.841-1.295.227-.636.227-1.182.159-1.295-.068-.113-.25-.182-.523-.318z"></path>
+</svg>
+<span class="">Message Samuel</span>
+</a>
+</div>
+</div>
+<!-- Hidden Navigation Logic based on JSON -->
+<nav class="hidden md:hidden lg:hidden" id="bottom-nav-shell">
+<!-- Structural mapping from JSON style_shell_layout -->
+<div class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 px-4 bg-surface-container-lowest shadow-md rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">work</span>
+<span class="font-label-sm text-label-sm">Hiring</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">support_agent</span>
+<span class="font-label-sm text-label-sm">Help</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">lock</span>
+<span class="font-label-sm text-label-sm">Privacy</span>
+</a>
+</div>
+</nav>
+<script>
+        // Micro-interactions for the profile card
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.querySelector('main');
+            container.classList.add('opacity-0', 'translate-y-4', 'transition-all', 'duration-700');
+            
+            setTimeout(() => {
+                container.classList.remove('opacity-0', 'translate-y-4');
+                container.classList.add('opacity-100', 'translate-y-0');
+            }, 100);
+        });
+
+        // Suppress BottomNavBar on sub-page detail view as per mandate
+        // (Handled by not including it in the visible UI but keeping the shell code above for reference)
+    </script>
+
+
+</body></html>

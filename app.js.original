@@ -1,0 +1,1179 @@
+// Mock Worker Database - Local Indian Context (INR & Indian Cities)
+const WORKER_DB = [
+    {
+        id: "marcus",
+        name: "Rahul Sharma",
+        role: "Master Carpenter",
+        trade: "carpenter",
+        location: "Delhi NCR, IN",
+        rating: "4.9",
+        reviews: "78",
+        experience: "8",
+        rate: "₹800 - ₹1,200",
+        rateMin: 800,
+        rateMax: 1200,
+        phone: "+91 98765 43210",
+        email: "r.sharma@carpentry.in",
+        avatar: "./assets/marcus.png",
+        specialty: "Cabinetry",
+        bio: "Professional carpenter specializing in bespoke cabinetry, custom wooden framing, and commercial furniture projects. Known for structural detail and excellent selection of local hardwoods.",
+        jobsDone: 92
+    },
+    {
+        id: "sarah",
+        name: "Priya Patel",
+        role: "Logistics Driver",
+        trade: "driver",
+        location: "Mumbai, MH",
+        rating: "4.8",
+        reviews: "64",
+        experience: "12",
+        rate: "₹600 - ₹900",
+        rateMin: 600,
+        rateMax: 900,
+        phone: "+91 98765 43211",
+        email: "p.patel@logistics.in",
+        avatar: "./assets/sarah.png",
+        specialty: "CDL Licensed",
+        bio: "Highly experienced commercial vehicle driver. Focus on safe cargo transport, route optimization, and timely logistics delivery. Specialized in hazmat and heavy-good
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    }
+    else if (viewName === "register-owner") {
+        const form = document.getElementById("owner-registration-form");
+        if(form) form.reset();
+    }
+}
+
+/* =========================================================================
+   AUTH & HEADER LOGICS
+   ========================================================================= */
+function loginWithGoogle() {
+    currentUser = {
+        name: "Jane Doe",
+        email: "jane.doe@gmail.com",
+        avatar: "https://lh3.googleusercontent.com/aida-public/AOn4clB8K7-U78_M1W6c4kO5pZ1w9iQ89pS4PZ_bQZ8rBwWpM_F85mO32yq1E902=s96-c" // Default generic avatar
+    };
+    alert("Successfully logged in with Google!");
+    navigateTo('home');
+}
+
+function updateHeaders() {
+    // Update Home Header
+    const homeSignInText = document.getElementById("home-signin-text");
+    const homeSignInIcon = document.getElementById("home-signin-icon");
+    if (homeSignInText) {
+        homeSignInText.innerText = currentUser ? currentUser.name : "Sign In";
+    }
+    if (homeSignInIcon && currentUser) {
+        homeSignInIcon.innerText = "check_circle"; // Indicate signed in
+        homeSignInIcon.classList.remove("text-primary");
+        homeSignInIcon.classList.add("text-green-500");
+    } else if (homeSignInIcon) {
+        homeSignInIcon.innerText = "account_circle";
+        homeSignInIcon.classList.add("text-primary");
+        homeSignInIcon.classList.remove("text-green-500");
+    }
+
+    // Update Marketplace Header User Button
+    const marketplaceUserBtnText = document.getElementById("marketplace-user-btn-text");
+    if (marketplaceUserBtnText) {
+        marketplaceUserBtnText.innerText = currentUser ? currentUser.name : "Guest User";
+    }
+}
+
+function detectCurrency() {
+    try {
+        const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        if (timeZone === 'Asia/Calcutta' || timeZone === 'Asia/Kolkata') return '₹';
+        if (timeZone.startsWith('America/')) return '$';
+        if (timeZone.startsWith('Europe/London')) return '£';
+        if (timeZone.startsWith('Europe/')) return '€';
+    } catch (e) {
+        console.warn("Currency detection failed, defaulting to $");
+    }
+    return '$'; // Fallback
+}
+
+function updateHomeCategoryCounters() {
+    const counts = {
+        construction: 0,
+        driver: 0,
+        electrician: 0,
+        helper: 0
+    };
+    WORKER_DB.forEach(w => {
+        if (counts[w.trade] !== undefined) {
+            counts[w.trade]++;
+        }
+    });
+
+    const ids = {
+        construction: "count-construction",
+        driver: "count-driver",
+        electrician: "count-electrician",
+        helper: "count-helper"
+    };
+
+    for (const [trade, id] of Object.entries(ids)) {
+        const el = document.getElementById(id);
+        if (el) {
+            el.innerText = `${counts[trade]} Workers`;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        renderWorkerProfile(workerId);
+    } 
+    else if (viewName === "login") {
+        switchAuthTab(authMode);
+    } 
+    else if (viewName === "register") {
+        // Prepare file picker variables if user is in register screen
+        document.getElementById("worker-registration-form").reset();
+    }
+    else if (viewName === "register-owner") {
+        const form = document.getElementById("owner-registration-form");
+        if(form) form.reset();
+    }
+}
+
+/* =========================================================================
+   HOME VIEW LOGICS
+   ========================================================================= */
+function renderHomeLiveWorkers() {
+    const container = document.getElementById("home-live-workers");
+    if (!container) return;
+
+    // Show 4 workers from DB (Marcus, Sarah, David, Elena)
+    const liveWorkers = WORKER_DB.filter(w => ["marcus", "sarah", "david", "elena"].includes(w.id));
+    
+    container.innerHTML = liveWorkers.map(w => `
+        <div class="bg-white rounded-[24px] overflow-hidden card-shadow group border border-outline-variant/30 hover:border-secondary hover:shadow-md transition-all duration-300 cursor-pointer flex flex-col justify-between h-[450px] dark:bg-[#0a2540] dark:border-[#3b5068]" onclick="navigateTo('profile', {id: '${w.id}'})">
+            <div class="flex flex-col h-full justify-between">
+                <div class="relative h-48 overflow-hidden bg-surface-container-low dark:bg-[#0a2540]">
+                    <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="${w.name}" src="${w.avatar}"/>
+                    <!-- Status Badge -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+function setupHomeSearchListeners() {
+    const input = document.getElementById("hero-search-input");
+    if (!input) return;
+    input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+            triggerHeroSearch();
+        }
+    });
+}
+
+function triggerHeroSearch() {
+    const input = document.getElementById("hero-search-input");
+    if (!input) return;
+    const val = input.value.trim();
+    navigateTo("marketplace", { search: val });
+}
+
+/* =========================================================================
+   MARKETPLACE VIEW LOGICS
+   ========================================================================= */
+function setupMarketplaceFilters() {
+    const searchBar = document.getElementById("marketplace-search-bar");
+    const categorySelect = document.getElementById("marketplace-category-select");
+    const budgetRange = document.getElementById("marketplace-budget-range");
+    const rangeMax = document.getElementById("range-max-display");
+
+    // Mobile inputs
+    const mobileSearchBar = document.getElementById("mobile-search-bar");
+    const mobileCategorySelect = document.getElementById("mobile-category-select");
+    const mobileBudgetRange = document.getElementById("mobile-budget-range");
+
+    if (searchBar) {
+        searchBar.value = currentFilters.search;
+        // Sync header input keypresses
+
+
+
+                applyFilters();
+            }
+        });
+    }
+
+    if (categorySelect) {
+        categorySelect.value = currentFilters.trade;
+        categorySelect.addEventListener("change", () => {
+            currentFilters.trade = categorySelect.value;
+            applyFilters();
+        });
+    }
+
+    if (budgetRange) {
+        budgetRange.value = currentFilters.budgetMax;
+        if (rangeMax) rangeMax.textContent = `₹${currentFilters.budgetMax}`;
+        budgetRange.addEventListener("input", (e) => {
+            const val = e.target.value;
+            if (rangeMax) rangeMax.textContent = `₹${val}`;
+            currentFilters.budgetMax = parseInt(val);
+        });
+    }
+
+    // Sync mobile widgets if present
+    if (mobileSearchBar) mobileSearchBar.value = currentFilters.search;
+    if (mobileCategorySelect) mobileCategorySelect.value = currentFilters.trade;
+    if (mobileBudgetRange) {
+        mobileBudgetRange.value = currentFilters.budgetMax;
+        const mobDisp = document.getElementById("mobile-range-max-display");
+        if (mobDisp) mobDisp.textContent = `Max: ₹${currentFilters.budgetMax}`;
+        mobileBudgetRange.addEventListener("input", (e) => {
+            const val = e.target.value;
+            if (mobDisp) mobDisp.textContent = `Max: ₹${val}`;
+            currentFilters.budgetMax = parseInt(val);
+        });
+    }
+}
+
+function toggleMobileFilters() {
+    const content = document.getElementById("mobile-filter-content");
+    if (content) {
+        content.classList.toggle("hidden");
+    }
+}
+
+function applyFilters(isMobile = false) {
+    if (isMobile) {
+        const mobSearch = document.getElementById("mobile-search-bar");
+        const mobCat = document.getElementById("mobile-category-select");
+        if (mobSearch) currentFilters.search = mobSearch.value.trim();
+        if (mobCat) currentFilters.trade = mobCat.value;
+    } else {
+        const searchBar = document.getElementById("marketplace-search-bar");
+        if (searchBar) currentFilters.search = searchBar.value.trim();
+    }
+    
+    navigateTo("marketplace", {
+        search: currentFilters.search,
+        trade: currentFilters.trade,
+        budgetMax: currentFilters.budgetMax,
+        sortBy: currentFilters.sortBy
+    });
+}
+
+function sortWorkers() {
+    const select = document.getElementById("marketplace-sort-select");
+    if (select) {
+        currentFilters.sortBy = select.value;
+        renderMarketplaceWorkers();
+    }
+}
+
+function renderMarketplaceWorkers() {
+    const container = document.getElementById("marketplace-workers-grid");
+    const countDisplay = document.getElementById("marketplace-results-count");
+    if (!container) return;
+
+    // Filter database
+    let filtered = WORKER_DB.filter(worker => {
+        // Trade match
+        const matchesTrade = (currentFilters.trade === "all" || worker.trade === currentFilters.trade);
+        
+        // Budget match (matching the maximum rate slider value with worker's minimum budget requirement)
+        const matchesBudget = worker.rateMin <= currentFilters.budgetMax;
+
+        // Keyword Search match (matches name, role, location, or bio)
+        const query = currentFilters.search.toLowerCase();
+        const matchesSearch = !query || 
+            worker.name.toLowerCase().includes(query) || 
+            worker.role.toLowerCase().includes(query) || 
+            worker.location.toLowerCase().includes(query) || 
+            worker.bio.toLowerCase().includes(query);
+
+        return matchesTrade && matchesBudget && matchesSearch;
+    });
+
+    // Sort database
+    if (currentFilters.sortBy === "rating") {
+        filtered.sort((a, b) => parseFloat(b.rating) - parseFloat(a.rating));
+    } else if (currentFilters.sortBy === "experience") {
+        filtered.sort((a, b) => parseInt(b.experience) - parseInt(a.experience));
+    } else if (currentFilters.sortBy === "budget-asc") {
+        filtered.sort((a, b) => a.rateMin - b.rateMin);
+    } else if (currentFilters.sortBy === "budget-desc") {
+        filtered.sort((a, b) => b.rateMin - a.rateMin);
+    }
+
+    if (countDisplay) {
+        countDisplay.textContent = `Showing ${filtered.length} verified professionals near you`;
+    }
+
+    if (filtered.length === 0) {
+        container.innerHTML = `
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            if (icon) icon.textContent = 'light_mode';
+        }, 100);
+    }
+});
+
+function toggleDarkMode() {
+    const html = document.documentElement;
+    const icon = document.getElementById('dark-mode-icon');
+    if (html.classList.contains('dark')) {
+        html.classList.remove('dark');
+        html.classList.add('light');
+        if (icon) icon.textContent = 'dark_mode';
+        localStorage.setItem('theme', 'light');
+    } else {
+        html.classList.remove('light');
+        html.classList.add('dark');
+        if (icon) icon.textContent = 'light_mode';
+        localStorage.setItem('theme', 'dark');
+    }
+}
+
+// Expose functions to global window object for inline HTML event handlers
+// (needed since type="module" scopes variables)
+window.navigateTo = navigateTo;
+if (typeof sortWorkers !== 'undefined') window.sortWorkers = sortWorkers;
+if (typeof toggleMobileFilters !== 'undefined') window.toggleMobileFilters = toggleMobileFilters;
+if (typeof applyFilters !== 'undefined') window.applyFilters = applyFilters;
+if (typeof toggleSaveWorker !== 'undefined') window.toggleSaveWorker = toggleSaveWorker;
+if (typeof switchAuthTab !== 'undefined') window.switchAuthTab = switchAuthTab;
+if (typeof handleAuthSubmit !== 'undefined') window.handleAuthSubmit = handleAuthSubmit;
+if (typeof handlePhotoUploadChange !== 'undefined') window.handlePhotoUploadChange = handlePhotoUploadChange;
+if (typeof handleRegistrationSubmit !== 'undefined') window.handleRegistrationSubmit = handleRegistrationSubmit;
+if (typeof handleOwnerRegistrationSubmit !== 'undefined') window.handleOwnerRegistrationSubmit = handleOwnerRegistrationSubmit;
+if (typeof toggleDarkMode !== 'undefined') window.toggleDarkMode = toggleDarkMode;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-label-md text-label-md text-on-surface dark:text-white">Marcus Chen</p>
+                            <p class="font-label-sm text-label-sm text-on-surface-variant dark:text-[#c4c6ce]">m.chen@carpentry.in</p>
+                        </div>
+                        <div class="flex items-center gap-1 bg-primary-container/10 px-2 py-0.5 rounded-full">
+                            <span class="material-symbols-outlined text-[14px] text-primary dark:text-white" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                            <span class="font-label-sm text-label-sm text-primary dark:text-white">Signed in</span>
+                        </div>
+                    </button>
+                    <!-- Account Item 2 -->
+                    <button onclick="navigateTo('profile', {id: 'sarah'})" class="w-full flex items-center gap-4 px-6 py-4 border-t border-outline-variant/30 hover:bg-surface-container-low transition-colors duration-200 border-none outline-none group text-left dark:border-[#3b5068]">
+                        <div class="relative">
+                            <img class="w-10 h-10 rounded-full object-cover" alt="Sarah Jenkins Avatar" src="assets/sarah.png">
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-label-md text-label-md
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                <p class="text-[10px] text-outline mt-1 text-center dark:text-[#a0a3ab]">JPG/PNG (Max 5MB)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-stack-md">
+                        <button class="w-full bg-primary text-white font-headline-md py-4 rounded-xl shadow-lg hover:shadow-xl hover:bg-primary-container active:scale-[0.98] transition-all flex items-center justify-center gap-3" type="submit">
+                            Register as Owner
+                            <span class="material-symbols-outlined">arrow_forward</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </main>
+
+        <footer class="w-full mt-auto bg-white border-t border-outline-variant/30 dark:bg-[#0a2540] dark:border-[#3b5068]">
+            <div class="flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop py-stack-lg max-w-container-max mx-auto space-y-stack-md md:space-y-0">
+                <div class="flex flex-col items-center md:items-start gap-2">
+                    <span class="font-headline-md text-headline-md font-bold text-primary cursor-pointer dark:text-white" onclick="navigateTo('home')">LabourHub</span>
+                    <p class="font-label-sm text-on-surface-variant text-center md:text-left dark:text-[#c4c6ce]">2026 devloped by Ankit</p>
+                </div>
+            </div>
+        </footer>
+    </template>
+
+    <script type="module" src="./app.js"></script>
+</body>
+</html>
+
