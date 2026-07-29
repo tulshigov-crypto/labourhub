@@ -4,82 +4,82 @@ let WORKER_DB = [];
 
 // --- GLOBAL FETCH MOCK FOR PROTOTYPING ---
 const originalFetch = window.fetch;
-window.fetch = async function(...args) {
+window.fetch = async function (...args) {
     const url = typeof args[0] === 'string' ? args[0] : (args[0] && args[0].url ? args[0].url : '');
-    
+
     // Only intercept local backend calls
     if (url.includes('http://localhost:3000/workers')) {
         try {
             const res = await originalFetch(...args);
-            if(res.ok) return res;
+            if (res.ok) return res;
         } catch (e) {
             console.warn("Mocking fetch due to backend unavailability:", url);
         }
-        
+
         // Mock Response logic based on METHOD
         const method = (args[1] && args[1].method) ? args[1].method.toUpperCase() : 'GET';
-        
+
         if (method === 'GET') {
             const match = url.match(/\/workers\/(.+)$/);
-            if(match) {
+            if (match) {
                 const id = match[1];
                 const w = WORKER_DB.find(x => String(x.id || x._id) === String(id));
-                if(w) return new Response(JSON.stringify(w), {status: 200});
-                return new Response("Not Found", {status: 404});
+                if (w) return new Response(JSON.stringify(w), { status: 200 });
+                return new Response("Not Found", { status: 404 });
             }
-            return new Response(JSON.stringify(WORKER_DB), {status: 200});
+            return new Response(JSON.stringify(WORKER_DB), { status: 200 });
         }
-        
+
         if (method === 'POST') {
             const body = JSON.parse(args[1].body);
             body.id = `mock_${Date.now()}`;
             WORKER_DB.push(body);
-            return new Response(JSON.stringify(body), {status: 201});
+            return new Response(JSON.stringify(body), { status: 201 });
         }
-        
+
         if (method === 'PUT') {
             const body = JSON.parse(args[1].body);
             const match = url.match(/\/workers\/(.+)$/);
-            if(match) {
+            if (match) {
                 const id = match[1];
                 const idx = WORKER_DB.findIndex(x => String(x.id || x._id) === String(id));
-                if(idx > -1) WORKER_DB[idx] = {...WORKER_DB[idx], ...body};
-                return new Response(JSON.stringify(WORKER_DB[idx] || body), {status: 200});
+                if (idx > -1) WORKER_DB[idx] = { ...WORKER_DB[idx], ...body };
+                return new Response(JSON.stringify(WORKER_DB[idx] || body), { status: 200 });
             }
         }
-        
+
         if (method === 'DELETE') {
             const match = url.match(/\/workers\/(.+)$/);
-            if(match) {
+            if (match) {
                 const id = match[1];
                 WORKER_DB = WORKER_DB.filter(x => String(x.id || x._id) !== String(id));
-                return new Response("{}", {status: 200});
+                return new Response("{}", { status: 200 });
             }
         }
-        
-        return new Response("{}", {status: 200});
+
+        return new Response("{}", { status: 200 });
     }
-    
+
     return originalFetch(...args);
 };
 
 // LocalStorage Fallback Helpers for Backend Limitations
-window.saveWorkerExtendedData = function(id, data) {
+window.saveWorkerExtendedData = function (id, data) {
     if (!id) return;
     try {
         const existingStr = localStorage.getItem(`worker_ext_${id}`);
         const existing = existingStr ? JSON.parse(existingStr) : {};
         const updated = { ...existing, ...data };
         localStorage.setItem(`worker_ext_${id}`, JSON.stringify(updated));
-    } catch(e) {}
+    } catch (e) { }
 };
 
-window.getWorkerExtendedData = function(id) {
+window.getWorkerExtendedData = function (id) {
     if (!id) return {};
     try {
         const str = localStorage.getItem(`worker_ext_${id}`);
         return str ? JSON.parse(str) : {};
-    } catch(e) { return {}; }
+    } catch (e) { return {}; }
 };
 
 let currentFilters = {
@@ -193,10 +193,10 @@ async function initView(viewName, params) {
     else if (viewName === "profile") {
         const workerId = params.id;
         if (!workerId) return navigateTo('home');
-        
+
         try {
             let w;
-            const res = await fetch(`http://localhost:3000/workers/${workerId}`);
+            const res = https://labourhub-backend-production-beda.up.railway.app
             if (res.ok) {
                 w = await res.json();
             } else {
@@ -207,7 +207,7 @@ async function initView(viewName, params) {
                 w = allWorkers.find(worker => String(worker.id || worker._id) === String(workerId));
                 if (!w) throw new Error("Worker not found");
             }
-            
+
             // Normalize backend data to fit frontend UI schema
             const savedAvatar = localStorage.getItem(`avatar_${w.id || w._id}`);
             const extData = window.getWorkerExtendedData(w.id || w._id);
@@ -232,7 +232,7 @@ async function initView(viewName, params) {
                 phone: w.phone || "",
                 email: w.email || ""
             };
-            
+
             renderWorkerProfile(workerData);
         } catch (err) {
             console.error("Failed to load worker profile:", err);
@@ -250,7 +250,7 @@ async function initView(viewName, params) {
     else if (viewName === "edit-profile") {
         const workerId = params.id;
         if (!workerId) return navigateTo('home');
-        
+
         // Prevent editing if not their profile
         const myProfileId = localStorage.getItem('myProfileId');
         if (workerId !== myProfileId) {
@@ -260,7 +260,7 @@ async function initView(viewName, params) {
 
         try {
             let worker;
-            const res = await fetch(`http://localhost:3000/workers/${workerId}`);
+            const res = https://labourhub-backend-production-beda.up.railway.app
             if (res.ok) {
                 worker = await res.json();
             } else {
@@ -271,7 +271,7 @@ async function initView(viewName, params) {
                 worker = allWorkers.find(w => String(w.id || w._id) === String(workerId));
                 if (!worker) throw new Error("Worker not found");
             }
-            
+
             document.getElementById("edit_full_name").value = worker.name || "";
             document.getElementById("edit_phone").value = worker.phone || "";
             document.getElementById("edit_email").value = worker.email || "";
@@ -285,7 +285,7 @@ async function initView(viewName, params) {
             if (tradeOpt) document.getElementById("edit_skill").value = tradeToSelect;
 
             document.getElementById("worker-edit-form").dataset.workerId = workerId;
-        } catch(e) {
+        } catch (e) {
             console.error("Failed to load profile for edit:", e);
             alert("Error loading profile for edit");
             navigateTo('home');
@@ -392,7 +392,7 @@ let notificationList = [];
 let unreadNotificationsCount = 0;
 let isNotificationDropdownOpen = false;
 
-window.sendNotification = function(title, message, icon = 'info', type = 'normal') {
+window.sendNotification = function (title, message, icon = 'info', type = 'normal') {
     notificationList.unshift({
         id: 'notif_' + Date.now(),
         title: title,
@@ -429,9 +429,9 @@ function renderNotificationUI() {
         let html = '';
         notificationList.forEach(notif => {
             const timeAgo = Math.floor((new Date() - notif.timestamp) / 60000);
-            const timeStr = timeAgo < 1 ? 'Just now' : (timeAgo < 60 ? `${timeAgo}m ago` : (timeAgo < 1440 ? `${Math.floor(timeAgo/60)}h ago` : `${Math.floor(timeAgo/1440)}d ago`));
+            const timeStr = timeAgo < 1 ? 'Just now' : (timeAgo < 60 ? `${timeAgo}m ago` : (timeAgo < 1440 ? `${Math.floor(timeAgo / 60)}h ago` : `${Math.floor(timeAgo / 1440)}d ago`));
             const bgClass = notif.read ? 'bg-transparent' : 'bg-blue-50 dark:bg-blue-900/20';
-            
+
             html += `
                 <div class="p-4 border-b border-outline-variant/30 flex gap-3 hover:bg-surface-container-low transition-colors cursor-pointer ${bgClass}">
                     <div class="mt-1 flex-shrink-0">
@@ -449,16 +449,16 @@ function renderNotificationUI() {
     }
 }
 
-window.toggleNotifications = function(event) {
+window.toggleNotifications = function (event) {
     if (event) {
         event.preventDefault();
         event.stopPropagation();
     }
     const dropdown = document.getElementById("notification-dropdown");
     if (!dropdown) return;
-    
+
     isNotificationDropdownOpen = !isNotificationDropdownOpen;
-    
+
     if (isNotificationDropdownOpen) {
         dropdown.classList.remove('opacity-0', 'scale-95', 'pointer-events-none');
         dropdown.classList.add('opacity-100', 'scale-100');
@@ -468,7 +468,7 @@ window.toggleNotifications = function(event) {
     }
 };
 
-window.markAllRead = function(event) {
+window.markAllRead = function (event) {
     if (event) {
         event.preventDefault();
         event.stopPropagation();
@@ -482,7 +482,7 @@ window.markAllRead = function(event) {
 document.addEventListener('click', (e) => {
     const dropdown = document.getElementById("notification-dropdown");
     const btn = document.getElementById("notification-btn");
-    
+
     if (isNotificationDropdownOpen && dropdown && btn) {
         if (!dropdown.contains(e.target) && !btn.contains(e.target)) {
             isNotificationDropdownOpen = false;
@@ -568,7 +568,7 @@ window.fileToBase64 = (file) => {
     });
 };
 
-window.handleDeleteProfile = async function() {
+window.handleDeleteProfile = async function () {
     const workerId = localStorage.getItem('myProfileId');
     if (!workerId) return;
 
@@ -580,7 +580,7 @@ window.handleDeleteProfile = async function() {
         const res = await fetch(`http://localhost:3000/workers/${workerId}`, {
             method: 'DELETE'
         });
-        
+
         if (res.ok) {
             WORKER_DB = WORKER_DB.filter(w => String(w.id || w._id) !== String(workerId));
             localStorage.removeItem('myProfileId');
@@ -595,21 +595,21 @@ window.handleDeleteProfile = async function() {
     }
 };
 
-window.handleQuickAvatarChange = async function(input) {
+window.handleQuickAvatarChange = async function (input) {
     if (!input || !input.files || !input.files[0]) return;
-    
+
     const workerId = localStorage.getItem('myProfileId');
     if (!workerId) return;
 
     try {
         const base64Image = await window.fileToBase64(input.files[0]);
-        
+
         // Update local database immediately for fast UI feedback
         const workerIndex = WORKER_DB.findIndex(w => String(w.id || w._id) === String(workerId));
         if (workerIndex !== -1) {
             WORKER_DB[workerIndex].avatar = base64Image;
         }
-        
+
         // Also update the UI immediately
         const avatarImg = document.getElementById("profile-avatar");
         if (avatarImg) avatarImg.src = base64Image;
@@ -618,7 +618,7 @@ window.handleQuickAvatarChange = async function(input) {
         localStorage.setItem(`avatar_${workerId}`, base64Image);
 
         // Perform partial update to backend database using PUT (fetch full first to avoid overriding)
-        const getRes = await fetch(`http://localhost:3000/workers/${workerId}`);
+        const getRes = https://labourhub-backend-production-beda.up.railway.app
         if (!getRes.ok) throw new Error("Worker not found");
         const workerObj = await getRes.json();
         workerObj.avatar = base64Image;
@@ -630,11 +630,11 @@ window.handleQuickAvatarChange = async function(input) {
             },
             body: JSON.stringify(workerObj)
         });
-        
+
         if (!res.ok) {
             throw new Error("Failed to save avatar to server");
         }
-        
+
         // Clear input to allow re-uploading the same file if needed
         input.value = "";
     } catch (e) {
@@ -643,22 +643,22 @@ window.handleQuickAvatarChange = async function(input) {
     }
 };
 
-window.openRatingModal = function() {
+window.openRatingModal = function () {
     const modal = document.getElementById("rating-modal");
     if (modal) modal.classList.remove("hidden");
 };
 
-window.closeRatingModal = function() {
+window.closeRatingModal = function () {
     const modal = document.getElementById("rating-modal");
     if (modal) modal.classList.add("hidden");
 };
 
-window.submitRating = async function(stars) {
+window.submitRating = async function (stars) {
     const workerId = window.location.hash.split('?id=')[1]?.split('&')[0];
     if (!workerId) return;
 
     try {
-        const res = await fetch(`http://localhost:3000/workers/${workerId}`);
+        const res = https://labourhub-backend-production-beda.up.railway.app
         if (!res.ok) throw new Error("Worker not found");
         let worker = await res.json();
 
@@ -958,16 +958,16 @@ function fuzzyMatch(pattern, text) {
     if (!text) return false;
     pattern = pattern.toLowerCase();
     text = text.toLowerCase();
-    
+
     // Direct inclusion (very fast for exact or substring matches)
     if (text.includes(pattern)) return true;
-    
+
     // Split query by spaces and check if each word fuzzy-matches any word in the text
     const patternWords = pattern.split(/\s+/).filter(w => w.length > 0);
     const textWords = text.split(/\s+/).filter(w => w.length > 0);
-    
+
     if (patternWords.length === 0) return true;
-    
+
     // Levenshtein distance function
     const getLevenshteinDistance = (a, b) => {
         const matrix = [];
@@ -985,7 +985,7 @@ function fuzzyMatch(pattern, text) {
                     matrix[i][j] = Math.min(
                         matrix[i - 1][j - 1] + 1, // substitution
                         Math.min(matrix[i][j - 1] + 1, // insertion
-                        matrix[i - 1][j] + 1) // deletion
+                            matrix[i - 1][j] + 1) // deletion
                     );
                 }
             }
@@ -997,7 +997,7 @@ function fuzzyMatch(pattern, text) {
     for (let pWord of patternWords) {
         let maxAllowedDistance = pWord.length <= 3 ? 0 : (pWord.length <= 5 ? 1 : 2);
         let wordMatched = false;
-        
+
         for (let tWord of textWords) {
             // First check substring (e.g. pattern "hack" in "hacker")
             if (tWord.includes(pWord)) {
@@ -1013,10 +1013,10 @@ function fuzzyMatch(pattern, text) {
                 }
             }
         }
-        
+
         if (!wordMatched) return false; // This pattern word wasn't found (even with typos)
     }
-    
+
     return true; // All words in the search query had a fuzzy match
 }
 
@@ -1029,9 +1029,9 @@ function renderMarketplaceWorkers() {
     let filtered = WORKER_DB.filter(worker => {
         // Trade match
         const mainTrades = ['construction', 'driver', 'electrician', 'helper'];
-        const matchesTrade = (currentFilters.trade === "all") || 
-                             (currentFilters.trade === "other" && !mainTrades.includes(worker.trade)) ||
-                             (worker.trade === currentFilters.trade);
+        const matchesTrade = (currentFilters.trade === "all") ||
+            (currentFilters.trade === "other" && !mainTrades.includes(worker.trade)) ||
+            (worker.trade === currentFilters.trade);
 
         // Budget match
         const matchesBudget = worker.rateMin >= currentFilters.budgetMin && worker.rateMin <= currentFilters.budgetMax;
@@ -1136,7 +1136,7 @@ function renderWorkerProfile(worker) {
         navigateTo('home');
         return;
     }
-    
+
     const workerId = worker.id || worker._id;
 
     // Bind elements
@@ -1414,272 +1414,272 @@ async function handleRegistrationSubmit(event) {
 }
 
 async function handleEditProfileSubmit(event) {
-            event.preventDefault();
+    event.preventDefault();
 
-            const form = document.getElementById("worker-edit-form");
-            const workerId = form.dataset.workerId;
+    const form = document.getElementById("worker-edit-form");
+    const workerId = form.dataset.workerId;
 
-            const workerIndex = WORKER_DB.findIndex(w => String(w.id || w._id) === String(workerId));
-            if (workerIndex === -1) {
-                alert("Worker not found!");
-                return;
-            }
+    const workerIndex = WORKER_DB.findIndex(w => String(w.id || w._id) === String(workerId));
+    if (workerIndex === -1) {
+        alert("Worker not found!");
+        return;
+    }
 
-            const fullName = document.getElementById("edit_full_name").value.trim();
-            const phone = document.getElementById("edit_phone").value.trim();
-            const email = document.getElementById("edit_email").value.trim();
-            let trade = document.getElementById("edit_skill").value;
-            if (trade === "other") {
-                const customTrade = document.getElementById("edit_skill_custom")?.value.trim();
-                if (customTrade) trade = customTrade;
-            }
-            let experienceVal = document.getElementById("edit_experience").value;
-            if (experienceVal === "other") {
-                const customExp = document.getElementById("edit_experience_custom")?.value.trim();
-                if (customExp) experienceVal = customExp;
-            }
-            const location = document.getElementById("edit_location").value.trim();
-            const budget = document.getElementById("edit_salary").value.trim();
-            const jobsInput = document.getElementById("edit_jobs");
-            const jobsDoneVal = jobsInput ? jobsInput.value.trim() : "0";
-            const aboutInput = document.getElementById("edit_about");
-            const bioVal = aboutInput && aboutInput.value.trim() !== "" ? aboutInput.value.trim() : `Professional registered worker. Highly motivated and ready to work in ${location}.`;
+    const fullName = document.getElementById("edit_full_name").value.trim();
+    const phone = document.getElementById("edit_phone").value.trim();
+    const email = document.getElementById("edit_email").value.trim();
+    let trade = document.getElementById("edit_skill").value;
+    if (trade === "other") {
+        const customTrade = document.getElementById("edit_skill_custom")?.value.trim();
+        if (customTrade) trade = customTrade;
+    }
+    let experienceVal = document.getElementById("edit_experience").value;
+    if (experienceVal === "other") {
+        const customExp = document.getElementById("edit_experience_custom")?.value.trim();
+        if (customExp) experienceVal = customExp;
+    }
+    const location = document.getElementById("edit_location").value.trim();
+    const budget = document.getElementById("edit_salary").value.trim();
+    const jobsInput = document.getElementById("edit_jobs");
+    const jobsDoneVal = jobsInput ? jobsInput.value.trim() : "0";
+    const aboutInput = document.getElementById("edit_about");
+    const bioVal = aboutInput && aboutInput.value.trim() !== "" ? aboutInput.value.trim() : `Professional registered worker. Highly motivated and ready to work in ${location}.`;
 
-            let avatarUrl = WORKER_DB[workerIndex].avatar;
-            const photoInput = document.getElementById("edit-photo-upload");
-            if (photoInput && photoInput.files && photoInput.files[0]) {
-                try {
-                    avatarUrl = await window.fileToBase64(photoInput.files[0]);
-                } catch (err) {
-                    console.error("Error reading file:", err);
-                }
-            }
-
-            if (avatarUrl) {
-                localStorage.setItem(`avatar_${workerId}`, avatarUrl);
-            }
-
-            try {
-                const updatedExtData = {
-                    experience: experienceVal ? experienceVal.replace(/\D/g, "") : undefined,
-                    bio: bioVal,
-                    jobsDone: parseInt(jobsDoneVal) || 0,
-                    rateMin: parseInt(budget),
-                    rateMax: parseInt(budget),
-                    rate: `${currentCurrencySymbol}${budget}`,
-                    email: email,
-                    avatar: avatarUrl
-                };
-                window.saveWorkerExtendedData(workerId, updatedExtData);
-
-                const response = await fetch(`http://localhost:3000/workers/${workerId}`, {
-                    method: "PUT",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        name: fullName,
-                        city: location,
-                        skill: trade,
-                        phone: phone,
-                        avatar: avatarUrl,
-                        experience: updatedExtData.experience,
-                        bio: updatedExtData.bio,
-                        jobsDone: updatedExtData.jobsDone,
-                        available: true
-                    })
-                });
-
-                if (!response.ok) throw new Error("Failed to update profile on server");
-                
-                // Keep local DB updated so immediate render works
-                WORKER_DB[workerIndex] = {
-                    ...WORKER_DB[workerIndex],
-                    name: fullName,
-                    trade: trade || WORKER_DB[workerIndex].trade,
-                    role: trade || WORKER_DB[workerIndex].role,
-                    location: location,
-                    experience: experienceVal ? experienceVal.replace(/\D/g, "") : WORKER_DB[workerIndex].experience,
-                    rate: `${currentCurrencySymbol}${budget}`,
-                    rateMin: parseInt(budget),
-                    rateMax: parseInt(budget),
-                    phone: phone,
-                    email: email,
-                    avatar: avatarUrl,
-                    bio: bioVal,
-                    jobsDone: parseInt(jobsDoneVal) || 0
-                };
-
-                alert("Profile Updated Successfully!");
-                navigateTo('profile', { id: workerId });
-            } catch(e) {
-                alert("Update Failed: " + e.message);
-            }
+    let avatarUrl = WORKER_DB[workerIndex].avatar;
+    const photoInput = document.getElementById("edit-photo-upload");
+    if (photoInput && photoInput.files && photoInput.files[0]) {
+        try {
+            avatarUrl = await window.fileToBase64(photoInput.files[0]);
+        } catch (err) {
+            console.error("Error reading file:", err);
         }
+    }
 
-        async function handleOwnerRegistrationSubmit(event) {
-            event.preventDefault();
+    if (avatarUrl) {
+        localStorage.setItem(`avatar_${workerId}`, avatarUrl);
+    }
 
-            const fullName = document.getElementById("reg_owner_name").value.trim();
-            const businessName = document.getElementById("reg_business_name").value.trim();
+    try {
+        const updatedExtData = {
+            experience: experienceVal ? experienceVal.replace(/\D/g, "") : undefined,
+            bio: bioVal,
+            jobsDone: parseInt(jobsDoneVal) || 0,
+            rateMin: parseInt(budget),
+            rateMax: parseInt(budget),
+            rate: `${currentCurrencySymbol}${budget}`,
+            email: email,
+            avatar: avatarUrl
+        };
+        window.saveWorkerExtendedData(workerId, updatedExtData);
 
-            const ownerData = {
+        const response = await fetch(`http://localhost:3000/workers/${workerId}`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
                 name: fullName,
-                businessName: businessName,
-                createdAt: new Date().toISOString()
-            };
-
-            try {
-                alert(`Registration Successful! Welcome to LabourHub, ${businessName}. Your owner profile has been created. (Mock)`);
-                navigateTo('home');
-            } catch (e) {
-                alert("Owner Registration Failed: " + e.message);
-            }
-        }
-
-        // Router Event Hooks
-        window.addEventListener("hashchange", router);
-        window.addEventListener("DOMContentLoaded", async () => {
-
-            // LOAD WORKERS FROM LOCAL JSON
-            try {
-                const response = await fetch("http://localhost:3000/workers");
-                const rawWorkers = await response.json();
-
-                // Normalize backend data to fit frontend UI schema (handling missing fields)
-                WORKER_DB = rawWorkers.map((w, index) => {
-                    const savedAvatar = localStorage.getItem(`avatar_${w.id || w._id}`);
-                    const extData = window.getWorkerExtendedData(w.id || w._id);
-                    return {
-                        ...w,
-                        id: w.id || w._id || `worker-${index}`,
-                        name: w.name || "Unknown Worker",
-                        avatar: savedAvatar || extData.avatar || w.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(w.name || 'Worker')}&background=random&size=150`,
-                        location: w.location || w.city || "Local",
-                        trade: w.role ? w.role.toLowerCase() : (w.skill ? w.skill.toLowerCase() : "helper"),
-                        role: w.role || w.skill || "Professional",
-                        experience: extData.experience || w.experience || Math.floor(Math.random() * 5) + 1,
-                        specialty: extData.specialty || w.specialty || w.role || w.skill || "General Work",
-                        rateMin: extData.rateMin || w.rate_min || w.rateMin || 500,
-                        rateMax: extData.rateMax || w.rate_max || w.rateMax || ((w.rate_min || 500)),
-                        rate: extData.rate || w.rate || `${currentCurrencySymbol}${w.rate_min || 500}`,
-                        totalRatingScore: extData.totalRatingScore || w.totalRatingScore || 0,
-                        ratingCount: extData.ratingCount || w.ratingCount || 0,
-                        rating: extData.rating || (w.ratingCount ? (w.totalRatingScore / w.ratingCount).toFixed(1) : "New"),
-                        bio: extData.bio || w.bio || "Hardworking professional ready to help.",
-                        jobsDone: extData.jobsDone || parseInt(w.jobsDone) || 0
-                    };
-                });
-
-                console.log("Workers loaded:", WORKER_DB);
-                console.log("First worker:", WORKER_DB[0]);
-
-            } catch (err) {
-                console.error("Failed to load workers:", err);
-            }
-
-            // Navigate home if no route specified
-            if (!window.location.hash) {
-                navigateTo('home');
-            } else {
-                router();
-            }
-
-            // Initialize Dark Mode
-            const savedTheme = localStorage.getItem('theme');
-
-            if (savedTheme === 'dark') {
-                document.documentElement.classList.remove('light');
-                document.documentElement.classList.add('dark');
-
-                setTimeout(() => {
-                    const icon = document.getElementById('dark-mode-icon');
-                    if (icon) {
-                        icon.textContent = 'light_mode';
-                    }
-                }, 100);
-            }
+                city: location,
+                skill: trade,
+                phone: phone,
+                avatar: avatarUrl,
+                experience: updatedExtData.experience,
+                bio: updatedExtData.bio,
+                jobsDone: updatedExtData.jobsDone,
+                available: true
+            })
         });
 
-        function toggleDarkMode() {
-            const html = document.documentElement;
+        if (!response.ok) throw new Error("Failed to update profile on server");
+
+        // Keep local DB updated so immediate render works
+        WORKER_DB[workerIndex] = {
+            ...WORKER_DB[workerIndex],
+            name: fullName,
+            trade: trade || WORKER_DB[workerIndex].trade,
+            role: trade || WORKER_DB[workerIndex].role,
+            location: location,
+            experience: experienceVal ? experienceVal.replace(/\D/g, "") : WORKER_DB[workerIndex].experience,
+            rate: `${currentCurrencySymbol}${budget}`,
+            rateMin: parseInt(budget),
+            rateMax: parseInt(budget),
+            phone: phone,
+            email: email,
+            avatar: avatarUrl,
+            bio: bioVal,
+            jobsDone: parseInt(jobsDoneVal) || 0
+        };
+
+        alert("Profile Updated Successfully!");
+        navigateTo('profile', { id: workerId });
+    } catch (e) {
+        alert("Update Failed: " + e.message);
+    }
+}
+
+async function handleOwnerRegistrationSubmit(event) {
+    event.preventDefault();
+
+    const fullName = document.getElementById("reg_owner_name").value.trim();
+    const businessName = document.getElementById("reg_business_name").value.trim();
+
+    const ownerData = {
+        name: fullName,
+        businessName: businessName,
+        createdAt: new Date().toISOString()
+    };
+
+    try {
+        alert(`Registration Successful! Welcome to LabourHub, ${businessName}. Your owner profile has been created. (Mock)`);
+        navigateTo('home');
+    } catch (e) {
+        alert("Owner Registration Failed: " + e.message);
+    }
+}
+
+// Router Event Hooks
+window.addEventListener("hashchange", router);
+window.addEventListener("DOMContentLoaded", async () => {
+
+    // LOAD WORKERS FROM LOCAL JSON
+    try {
+        const response = await fetch("http://localhost:3000/workers");
+        const rawWorkers = await response.json();
+
+        // Normalize backend data to fit frontend UI schema (handling missing fields)
+        WORKER_DB = rawWorkers.map((w, index) => {
+            const savedAvatar = localStorage.getItem(`avatar_${w.id || w._id}`);
+            const extData = window.getWorkerExtendedData(w.id || w._id);
+            return {
+                ...w,
+                id: w.id || w._id || `worker-${index}`,
+                name: w.name || "Unknown Worker",
+                avatar: savedAvatar || extData.avatar || w.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(w.name || 'Worker')}&background=random&size=150`,
+                location: w.location || w.city || "Local",
+                trade: w.role ? w.role.toLowerCase() : (w.skill ? w.skill.toLowerCase() : "helper"),
+                role: w.role || w.skill || "Professional",
+                experience: extData.experience || w.experience || Math.floor(Math.random() * 5) + 1,
+                specialty: extData.specialty || w.specialty || w.role || w.skill || "General Work",
+                rateMin: extData.rateMin || w.rate_min || w.rateMin || 500,
+                rateMax: extData.rateMax || w.rate_max || w.rateMax || ((w.rate_min || 500)),
+                rate: extData.rate || w.rate || `${currentCurrencySymbol}${w.rate_min || 500}`,
+                totalRatingScore: extData.totalRatingScore || w.totalRatingScore || 0,
+                ratingCount: extData.ratingCount || w.ratingCount || 0,
+                rating: extData.rating || (w.ratingCount ? (w.totalRatingScore / w.ratingCount).toFixed(1) : "New"),
+                bio: extData.bio || w.bio || "Hardworking professional ready to help.",
+                jobsDone: extData.jobsDone || parseInt(w.jobsDone) || 0
+            };
+        });
+
+        console.log("Workers loaded:", WORKER_DB);
+        console.log("First worker:", WORKER_DB[0]);
+
+    } catch (err) {
+        console.error("Failed to load workers:", err);
+    }
+
+    // Navigate home if no route specified
+    if (!window.location.hash) {
+        navigateTo('home');
+    } else {
+        router();
+    }
+
+    // Initialize Dark Mode
+    const savedTheme = localStorage.getItem('theme');
+
+    if (savedTheme === 'dark') {
+        document.documentElement.classList.remove('light');
+        document.documentElement.classList.add('dark');
+
+        setTimeout(() => {
             const icon = document.getElementById('dark-mode-icon');
-            if (html.classList.contains('dark')) {
-                html.classList.remove('dark');
-                html.classList.add('light');
-                if (icon) icon.textContent = 'dark_mode';
-                localStorage.setItem('theme', 'light');
-            } else {
-                html.classList.remove('light');
-                html.classList.add('dark');
-                if (icon) icon.textContent = 'light_mode';
-                localStorage.setItem('theme', 'dark');
+            if (icon) {
+                icon.textContent = 'light_mode';
             }
+        }, 100);
+    }
+});
+
+function toggleDarkMode() {
+    const html = document.documentElement;
+    const icon = document.getElementById('dark-mode-icon');
+    if (html.classList.contains('dark')) {
+        html.classList.remove('dark');
+        html.classList.add('light');
+        if (icon) icon.textContent = 'dark_mode';
+        localStorage.setItem('theme', 'light');
+    } else {
+        html.classList.remove('light');
+        html.classList.add('dark');
+        if (icon) icon.textContent = 'light_mode';
+        localStorage.setItem('theme', 'dark');
+    }
+}
+
+// Expose functions to global window object for inline HTML event handlers
+// (needed since type="module" scopes variables)
+window.navigateTo = navigateTo;
+window.loginWithGoogle = loginWithGoogle;
+if (typeof sortWorkers !== 'undefined') window.sortWorkers = sortWorkers;
+if (typeof toggleMobileFilters !== 'undefined') window.toggleMobileFilters = toggleMobileFilters;
+if (typeof applyFilters !== 'undefined') window.applyFilters = applyFilters;
+if (typeof toggleSaveWorker !== 'undefined') window.toggleSaveWorker = toggleSaveWorker;
+if (typeof switchAuthTab !== 'undefined') window.switchAuthTab = switchAuthTab;
+if (typeof handleAuthSubmit !== 'undefined') window.handleAuthSubmit = handleAuthSubmit;
+if (typeof handlePhotoUploadChange !== 'undefined') window.handlePhotoUploadChange = handlePhotoUploadChange;
+if (typeof handleRegistrationSubmit !== 'undefined') window.handleRegistrationSubmit = handleRegistrationSubmit;
+if (typeof handleOwnerRegistrationSubmit !== 'undefined') window.handleOwnerRegistrationSubmit = handleOwnerRegistrationSubmit;
+if (typeof handleEditProfileSubmit !== 'undefined') window.handleEditProfileSubmit = handleEditProfileSubmit;
+if (typeof toggleDarkMode !== 'undefined') window.toggleDarkMode = toggleDarkMode;
+
+window.handleNavProfileClick = function () {
+    const myProfileId = localStorage.getItem('myProfileId');
+    if (myProfileId) {
+        navigateTo('profile', { id: myProfileId });
+    } else if (WORKER_DB && WORKER_DB.length > 0) {
+        // For prototype purposes, show the first worker's profile if not registered
+        navigateTo('profile', { id: WORKER_DB[0].id });
+    } else {
+        navigateTo('login');
+    }
+};
+
+window.handleRoleChange = function (role) {
+    const mainPhotoLabel = document.getElementById('main-photo-label');
+    const bizPhotoContainer = document.getElementById('business-photo-container');
+
+    if (role === 'owner') {
+        if (mainPhotoLabel) mainPhotoLabel.innerText = "Upload Owner Photo";
+        if (bizPhotoContainer) bizPhotoContainer.classList.remove('hidden');
+    } else {
+        if (mainPhotoLabel) mainPhotoLabel.innerText = "Upload Profile Photo";
+        if (bizPhotoContainer) bizPhotoContainer.classList.add('hidden');
+    }
+};
+
+window.handleCustomSelect = function (selectId, inputId) {
+    const selectEl = document.getElementById(selectId);
+    const inputEl = document.getElementById(inputId);
+
+    if (selectEl && inputEl) {
+        if (selectEl.value === 'other') {
+            inputEl.classList.remove('hidden');
+            inputEl.required = true;
+        } else {
+            inputEl.classList.add('hidden');
+            inputEl.required = false;
         }
+    }
+};
 
-        // Expose functions to global window object for inline HTML event handlers
-        // (needed since type="module" scopes variables)
-        window.navigateTo = navigateTo;
-        window.loginWithGoogle = loginWithGoogle;
-        if (typeof sortWorkers !== 'undefined') window.sortWorkers = sortWorkers;
-        if (typeof toggleMobileFilters !== 'undefined') window.toggleMobileFilters = toggleMobileFilters;
-        if (typeof applyFilters !== 'undefined') window.applyFilters = applyFilters;
-        if (typeof toggleSaveWorker !== 'undefined') window.toggleSaveWorker = toggleSaveWorker;
-        if (typeof switchAuthTab !== 'undefined') window.switchAuthTab = switchAuthTab;
-        if (typeof handleAuthSubmit !== 'undefined') window.handleAuthSubmit = handleAuthSubmit;
-        if (typeof handlePhotoUploadChange !== 'undefined') window.handlePhotoUploadChange = handlePhotoUploadChange;
-        if (typeof handleRegistrationSubmit !== 'undefined') window.handleRegistrationSubmit = handleRegistrationSubmit;
-        if (typeof handleOwnerRegistrationSubmit !== 'undefined') window.handleOwnerRegistrationSubmit = handleOwnerRegistrationSubmit;
-        if (typeof handleEditProfileSubmit !== 'undefined') window.handleEditProfileSubmit = handleEditProfileSubmit;
-        if (typeof toggleDarkMode !== 'undefined') window.toggleDarkMode = toggleDarkMode;
-
-        window.handleNavProfileClick = function() {
-            const myProfileId = localStorage.getItem('myProfileId');
-            if (myProfileId) {
-                navigateTo('profile', { id: myProfileId });
-            } else if (WORKER_DB && WORKER_DB.length > 0) {
-                // For prototype purposes, show the first worker's profile if not registered
-                navigateTo('profile', { id: WORKER_DB[0].id });
-            } else {
-                navigateTo('login');
-            }
-        };
-
-        window.handleRoleChange = function (role) {
-            const mainPhotoLabel = document.getElementById('main-photo-label');
-            const bizPhotoContainer = document.getElementById('business-photo-container');
-
-            if (role === 'owner') {
-                if (mainPhotoLabel) mainPhotoLabel.innerText = "Upload Owner Photo";
-                if (bizPhotoContainer) bizPhotoContainer.classList.remove('hidden');
-            } else {
-                if (mainPhotoLabel) mainPhotoLabel.innerText = "Upload Profile Photo";
-                if (bizPhotoContainer) bizPhotoContainer.classList.add('hidden');
-            }
-        };
-
-        window.handleCustomSelect = function (selectId, inputId) {
-            const selectEl = document.getElementById(selectId);
-            const inputEl = document.getElementById(inputId);
-
-            if (selectEl && inputEl) {
-                if (selectEl.value === 'other') {
-                    inputEl.classList.remove('hidden');
-                    inputEl.required = true;
-                } else {
-                    inputEl.classList.add('hidden');
-                    inputEl.required = false;
-                }
-            }
-        };
-
-        window.handleRangeInput = function (type, isMobile = false) {
-            const prefix = isMobile ? 'mobile-' : '';
-            if (type === 'min') {
-                const minVal = document.getElementById(prefix + 'range-min-input').value;
-                currentFilters.budgetMin = minVal ? parseInt(minVal) : 0;
-            } else if (type === 'max') {
-                const maxVal = document.getElementById(prefix + 'range-max-input').value;
-                currentFilters.budgetMax = maxVal ? parseInt(maxVal) : 2000;
-            }
-        };
+window.handleRangeInput = function (type, isMobile = false) {
+    const prefix = isMobile ? 'mobile-' : '';
+    if (type === 'min') {
+        const minVal = document.getElementById(prefix + 'range-min-input').value;
+        currentFilters.budgetMin = minVal ? parseInt(minVal) : 0;
+    } else if (type === 'max') {
+        const maxVal = document.getElementById(prefix + 'range-max-input').value;
+        currentFilters.budgetMax = maxVal ? parseInt(maxVal) : 2000;
+    }
+};
