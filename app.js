@@ -568,7 +568,7 @@ window.handleQuickAvatarChange = async function (input) {
         localStorage.setItem(`avatar_${workerId}`, base64Image);
 
         // Perform partial update to backend database using PUT (fetch full first to avoid overriding)
-        const getRes = https://labourhub-backend-production-beda.up.railway.app
+        const getRes = await fetch(`https://labourhub-backend-production-beda.up.railway.app/workers/${workerId}`);
         if (!getRes.ok) throw new Error("Worker not found");
         const workerObj = await getRes.json();
         workerObj.avatar = base64Image;
