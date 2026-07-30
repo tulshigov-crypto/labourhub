@@ -8,7 +8,7 @@ window.fetch = async function (...args) {
     const url = typeof args[0] === 'string' ? args[0] : (args[0] && args[0].url ? args[0].url : '');
 
     // Only intercept local backend calls
-    if (url.includes('http://localhost:3000/workers')) {
+    if (url.includes('https://labourhub-backend-production-beda.up.railway.app/workers')) {
         try {
             const res = await originalFetch(...args);
             if (res.ok) return res;
@@ -192,103 +192,53 @@ async function initView(viewName, params) {
     }
     else if (viewName === "profile") {
         const workerId = params.id;
-        if (!workerId) return navigateTo('home');
+        if (!workerId) return navigateTo("home");
 
         try {
             let w;
-            const res = https://labourhub-backend-production-beda.up.railway.app
+
+            const res = await fetch(`https://labourhub-backend-production-beda.up.railway.app/workers/${workerId}`);
+
             if (res.ok) {
                 w = await res.json();
             } else {
-                // Fallback for backends that don't support GET /workers/:id
-                const allRes = await fetch(`http://localhost:3000/workers`);
-                if (!allRes.ok) throw new Error("Failed to fetch workers list");
+                // Fallback if GET /workers/:id is not supported
+                const allRes = await fetch(`https://labourhub-backend-production-beda.up.railway.app/workers`);
+
+                if (!allRes.ok) {
+                    throw new Error("Failed to fetch workers list");
+                }
+
                 const allWorkers = await allRes.json();
-                w = allWorkers.find(worker => String(worker.id || worker._id) === String(workerId));
-                if (!w) throw new Error("Worker not found");
+
+                w = allWorkers.find(
+                    worker => String(worker.id || worker._id) === String(workerId)
+                );
+
+                if (!w) {
+                    throw new Error("Worker not found");
+                }
             }
 
-            // Normalize backend data to fit frontend UI schema
+            // Normalize backend data
             const savedAvatar = localStorage.getItem(`avatar_${w.id || w._id}`);
             const extData = window.getWorkerExtendedData(w.id || w._id);
+
             const workerData = {
                 ...w,
-                id: w.id || w._id,
-                name: w.name || "Unknown Worker",
-                avatar: savedAvatar || extData.avatar || w.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(w.name || 'Worker')}&background=random&size=150`,
-                location: w.location || w.city || "Local",
-                trade: w.role ? w.role.toLowerCase() : (w.skill ? w.skill.toLowerCase() : "helper"),
-                role: w.role || w.skill || "Professional",
-                experience: extData.experience || w.experience || Math.floor(Math.random() * 5) + 1,
-                specialty: extData.specialty || w.specialty || w.role || w.skill || "General Work",
-                rateMin: extData.rateMin || w.rate_min || w.rateMin || 500,
-                rateMax: extData.rateMax || w.rate_max || w.rateMax || ((w.rate_min || 500)),
-                rate: extData.rate || w.rate || `${currentCurrencySymbol}${w.rate_min || 500}`,
-                totalRatingScore: extData.totalRatingScore || w.totalRatingScore || 0,
-                ratingCount: extData.ratingCount || w.ratingCount || 0,
-                rating: extData.rating || (w.ratingCount ? (w.totalRatingScore / w.ratingCount).toFixed(1) : "New"),
-                bio: extData.bio || w.bio || "Hardworking professional ready to help.",
-                jobsDone: extData.jobsDone || parseInt(w.jobsDone) || 0,
-                phone: w.phone || "",
-                email: w.email || ""
+                avatar: savedAvatar || w.avatar || "",
+                experience: extData.experience || w.experience || 0,
+                budget: extData.budget || w.budget || "",
+                rating: extData.rating || w.rating || 5,
+                completedJobs: extData.completedJobs || w.completedJobs || 0
             };
 
-            renderWorkerProfile(workerData);
+            renderProfile(workerData);
+
         } catch (err) {
-            console.error("Failed to load worker profile:", err);
-            alert("Worker not found or error loading profile.");
-            navigateTo('home');
-        }
-    }
-    else if (viewName === "login") {
-        switchAuthTab(authMode);
-    }
-    else if (viewName === "register") {
-        // Prepare file picker variables if user is in register screen
-        document.getElementById("worker-registration-form").reset();
-    }
-    else if (viewName === "edit-profile") {
-        const workerId = params.id;
-        if (!workerId) return navigateTo('home');
-
-        // Prevent editing if not their profile
-        const myProfileId = localStorage.getItem('myProfileId');
-        if (workerId !== myProfileId) {
-            alert("You do not have permission to edit this profile.");
-            return navigateTo('profile', { id: workerId });
-        }
-
-        try {
-            let worker;
-            const res = https://labourhub-backend-production-beda.up.railway.app
-            if (res.ok) {
-                worker = await res.json();
-            } else {
-                // Fallback for backends that don't support GET /workers/:id
-                const allRes = await fetch(`http://localhost:3000/workers`);
-                if (!allRes.ok) throw new Error("Failed to fetch workers list");
-                const allWorkers = await allRes.json();
-                worker = allWorkers.find(w => String(w.id || w._id) === String(workerId));
-                if (!worker) throw new Error("Worker not found");
-            }
-
-            document.getElementById("edit_full_name").value = worker.name || "";
-            document.getElementById("edit_phone").value = worker.phone || "";
-            document.getElementById("edit_email").value = worker.email || "";
-            document.getElementById("edit_location").value = worker.location || worker.city || "";
-            document.getElementById("edit_salary").value = worker.rateMin || "";
-            document.getElementById("edit_jobs").value = worker.jobsDone || "0";
-            document.getElementById("edit_about").value = worker.bio || "";
-
-            const tradeToSelect = worker.trade || worker.skill;
-            const tradeOpt = document.querySelector(`#edit_skill option[value="${tradeToSelect}"]`);
-            if (tradeOpt) document.getElementById("edit_skill").value = tradeToSelect;
-
-            document.getElementById("worker-edit-form").dataset.workerId = workerId;
-        } catch (e) {
-            console.error("Failed to load profile for edit:", e);
-            alert("Error loading profile for edit");
-            navigateTo('home');
+            console.error(err);
+            alert("Failed to load worker profile.");
+            navigateTo("marketplace");
         }
     }
     else if (viewName === "register-owner") {
@@ -577,7 +527,7 @@ window.handleDeleteProfile = async function () {
     }
 
     try {
-        const res = await fetch(`http://localhost:3000/workers/${workerId}`, {
+        const res = await fetch(`https://labourhub-backend-production-beda.up.railway.app/workers/${workerId}`, {
             method: 'DELETE'
         });
 
@@ -623,7 +573,7 @@ window.handleQuickAvatarChange = async function (input) {
         const workerObj = await getRes.json();
         workerObj.avatar = base64Image;
 
-        const res = await fetch(`http://localhost:3000/workers/${workerId}`, {
+        const res = await fetch(`https://labourhub-backend-production-beda.up.railway.app/workers/${workerId}`, {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json'
@@ -658,7 +608,7 @@ window.submitRating = async function (stars) {
     if (!workerId) return;
 
     try {
-        const res = https://labourhub-backend-production-beda.up.railway.app
+        const res = await fetch(`https://labourhub-backend-production-beda.up.railway.app/workers/${workerId}`);
         if (!res.ok) throw new Error("Worker not found");
         let worker = await res.json();
 
@@ -677,7 +627,7 @@ window.submitRating = async function (stars) {
             rating: newRating
         });
 
-        const putRes = await fetch(`http://localhost:3000/workers/${workerId}`, {
+        const putRes = await fetch(`https://labourhub-backend-production-beda.up.railway.app/workers/${workerId}`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(worker)
@@ -1357,7 +1307,7 @@ async function handleRegistrationSubmit(event) {
     try {
         let savedId = newWorker.id;
         try {
-            const response = await fetch("http://localhost:3000/workers", {
+            const response = await fetch("https://labourhub-backend-production-beda.up.railway.app/workers", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -1472,7 +1422,7 @@ async function handleEditProfileSubmit(event) {
         };
         window.saveWorkerExtendedData(workerId, updatedExtData);
 
-        const response = await fetch(`http://localhost:3000/workers/${workerId}`, {
+        const response = await fetch(`https://labourhub-backend-production-beda.up.railway.app/workers/${workerId}`, {
             method: "PUT",
             headers: {
                 "Content-Type": "application/json"
@@ -1543,7 +1493,7 @@ window.addEventListener("DOMContentLoaded", async () => {
 
     // LOAD WORKERS FROM LOCAL JSON
     try {
-        const response = await fetch("http://localhost:3000/workers");
+        const response = await fetch("https://labourhub-backend-production-beda.up.railway.app/workers");
         const rawWorkers = await response.json();
 
         // Normalize backend data to fit frontend UI schema (handling missing fields)
